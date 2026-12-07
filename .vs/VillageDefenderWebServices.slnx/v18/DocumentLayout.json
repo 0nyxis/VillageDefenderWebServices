@@ -1,0 +1,92 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Etudiant1\\Documents\\GitHub\\VillageDefenderWebServices\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\etudiant1\\documents\\github\\villagedefenderwebservices\\assets\\scripts\\village\\sendvillage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\village\\sendvillage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\etudiant1\\documents\\github\\villagedefenderwebservices\\assets\\scripts\\village\\httpscriptvillage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\village\\httpscriptvillage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\etudiant1\\documents\\github\\villagedefenderwebservices\\assets\\scripts\\village\\village.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\village\\village.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|c:\\users\\etudiant1\\documents\\github\\villagedefenderwebservices\\assets\\scripts\\building\\building.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B4CD19DA-EE08-5225-FB19-1D0DFA4113DD}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\building\\building.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Building.cs",
+              "DocumentMoniker": "C:\\Users\\Etudiant1\\Documents\\GitHub\\VillageDefenderWebServices\\Assets\\Scripts\\Building\\Building.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Building\\Building.cs",
+              "ToolTip": "C:\\Users\\Etudiant1\\Documents\\GitHub\\VillageDefenderWebServices\\Assets\\Scripts\\Building\\Building.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Building\\Building.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T10:13:15.161Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Village.cs",
+              "DocumentMoniker": "C:\\Users\\Etudiant1\\Documents\\GitHub\\VillageDefenderWebServices\\Assets\\Scripts\\Village\\Village.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Village\\Village.cs",
+              "ToolTip": "C:\\Users\\Etudiant1\\Documents\\GitHub\\VillageDefenderWebServices\\Assets\\Scripts\\Village\\Village.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Village\\Village.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T09:54:34.74Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "HttpScriptVillage.cs",
+              "DocumentMoniker": "C:\\Users\\Etudiant1\\Documents\\GitHub\\VillageDefenderWebServices\\Assets\\Scripts\\Village\\HttpScriptVillage.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Village\\HttpScriptVillage.cs",
+              "ToolTip": "C:\\Users\\Etudiant1\\Documents\\GitHub\\VillageDefenderWebServices\\Assets\\Scripts\\Village\\HttpScriptVillage.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Village\\HttpScriptVillage.cs",
+              "ViewState": "AgIAACMAAAAAAAAAAAAwwEMAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T10:01:02.994Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "SendVillage.cs",
+              "DocumentMoniker": "C:\\Users\\Etudiant1\\Documents\\GitHub\\VillageDefenderWebServices\\Assets\\Scripts\\Village\\SendVillage.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Village\\SendVillage.cs",
+              "ToolTip": "C:\\Users\\Etudiant1\\Documents\\GitHub\\VillageDefenderWebServices\\Assets\\Scripts\\Village\\SendVillage.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Village\\SendVillage.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T09:56:34.087Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
