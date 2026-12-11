@@ -9,7 +9,7 @@ public enum BatType
     Castle = 3
 }
 
-public class Building
+public class BuildingDto
 {
     [JsonInclude]
     public int Id;

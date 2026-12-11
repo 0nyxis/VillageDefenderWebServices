@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
 using UnityEngine;
 
-public class Village
+public class VillageDto
 {
     [JsonInclude]
     public uint Id;
