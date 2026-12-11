@@ -1,5 +1,4 @@
 using System.Text.Json.Serialization;
-using UnityEngine;
 
 public class VillageDto
 {
@@ -11,4 +10,11 @@ public class VillageDto
 
     [JsonInclude]
     public string Name = "";
+
+    public void Empty()
+    {
+        Id = 0;
+        IdPlayer = 0;
+        Name = "";
+    }
 }
