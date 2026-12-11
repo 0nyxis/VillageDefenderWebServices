@@ -1,5 +1,6 @@
 using HttpClient;
 using System.Collections.Generic;
+using System.Net.Http;
 using UnityEngine;
 using UnityEngine.SocialPlatforms.Impl;
 
@@ -13,25 +14,9 @@ public class HttpScriptPlayer : MonoBehaviour
         HttpClient.RestClient.Init();
         restClient = new HttpClient.RestClient();
 
-
-
-
-        //TODO :
-
-        // Ajouter un "POST"
-        // Vous ajouterez un canvas à votre scène , avec 3 champs de saisie type textbox (Id, Nickname, Score value), 
-        // et un bouton "Send"
-        // Ce bouton enverra un score à votre serveur REST
-
-        // Puis Vous consulterez à nouveau les scores pour vérifier l'effectivité de l'ajout précédent
-        // Il faudra changer le canvas, pour afficher la liste avec les 10 premiers scores
-        // Peut être il serait préférable de modifier le controller sur serveur, pour ne fournir que 10 scores max, ou demander via l'api le nombre de résultat 
-        // et le limiter ici à 10
-
         //on affiche uniquement les noms à ligne
-        string httpContent = restClient.SendToWebService("TestScores", HttpClient.HttpVerb.GET);
-
-        Player player = Newtonsoft.Json.JsonConvert.DeserializeObject<Player>(httpContent);
+        //string httpContent = restClient.SendToWebService("TestScores", HttpClient.HttpVerb.GET);
+        //Player player = Newtonsoft.Json.JsonConvert.DeserializeObject<Player>(httpContent);
     }
 
     // Update is called once per frame
@@ -40,33 +25,115 @@ public class HttpScriptPlayer : MonoBehaviour
 
     }
 
-    public void PostScore()
+    public void CreateAccount()
     {
-        //List<string> strings = sendButton.GetSendInfo();
+        // TODO replace string getter
+        List<string> strings = new List<string>();//sendButton.GetSendInfo();
 
-        //if (strings != null)
-        //{
+        if (strings != null)
+        {
 
-        //    Player score = new();
-        //    score.Id = uint.Parse(strings[0]);//ID
-        //    score.Username = strings[1];//Nickname
-        //    score.Password = uint.Parse(strings[2]);//Value
+            Player player = new();
+            player.Username = strings[0];//Nickname
+            player.Password = strings[1];//Value
 
-        //    restClient.SendToWebService("PostTestScores", HttpClient.HttpVerb.POST, score);
+            restClient.SendToWebService("CreateAccount", HttpClient.HttpVerb.POST, player);
 
 
-        //    sendButton.listscoreScript.PopulateBestScoreList();
-        //    sendButton.GetComponentInParent<Canvas>().enabled = false;
+            //sendButton.listscoreScript.PopulateBestScoreList();
+            //sendButton.GetComponentInParent<Canvas>().enabled = false;
 
-        //    //affichage console
-        //    string httpContent = restClient.SendToWebService("TestScores", HttpClient.HttpVerb.GET);
+            ////affichage console
+            //string httpContent = restClient.SendToWebService("TestScores", HttpClient.HttpVerb.GET);
 
-        //    List<Score> scores = Newtonsoft.Json.JsonConvert.DeserializeObject<List<Score>>(httpContent);
+            //List<Score> scores = Newtonsoft.Json.JsonConvert.DeserializeObject<List<Score>>(httpContent);
 
-        //    foreach (Score scored in scores)
-        //    {
-        //        Debug.Log(scored.Nickname);
-        //    }
-        //}
+            //foreach (Score scored in scores)
+            //{
+            //    Debug.Log(scored.Nickname);
+            //}
+        }
+    }
+
+    public void Login()
+    {
+        List<string> strings = new List<string>();//sendButton.GetSendInfo();
+
+        if (strings != null)
+        {
+
+            Player player = new();
+            player.Username = strings[0];//Nickname
+            player.Password = strings[1];//Value
+
+            string result = restClient.SendToWebService("Login", HttpClient.HttpVerb.POST, player);
+
+            if (result != null)
+            {
+                Debug.Log(result);
+
+                //Show it on screen too
+            }
+            else
+            {
+                player = Newtonsoft.Json.JsonConvert.DeserializeObject<Player>(result);
+                
+                // do login completed
+                // like give out proper info
+            }
+
+            //sendButton.GetComponentInParent<Canvas>().enabled = false;
+        }
+    }
+
+    public Player? GetPlayer(string name)
+    {
+        if (name == null)
+        {
+            return null;
+        }
+
+        string result = restClient.SendToWebService("GetPlayer", HttpClient.HttpVerb.POST, name);
+
+        if (result != null)
+        {
+            Debug.Log(result);
+
+            return null;
+        }
+        else
+        {
+            Player plr = Newtonsoft.Json.JsonConvert.DeserializeObject<Player>(result);
+
+            return plr;
+        }
+    }
+
+    public void PutPlayerName()
+    {
+        // TODO Get text name
+        string newName = string.Empty;//sendButton.GetSendInfo();
+
+        if (string.IsNullOrEmpty(newName))
+        {
+            string plrName = string.Empty; // TODO get the username of the logged in player
+            List<string> data = new List<string>();
+            data.Add(plrName);
+            data.Add(newName);
+
+            string result = restClient.SendToWebService("PutPlayerName", HttpClient.HttpVerb.PUT, data);
+
+            if (result != null)
+            {
+                Debug.Log(result);
+                //show it
+            }
+            else
+            {
+                //
+            }
+
+            //sendButton.GetComponentInParent<Canvas>().enabled = false;
+        }
     }
 }
