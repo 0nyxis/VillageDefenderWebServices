@@ -1,5 +1,4 @@
 using HttpClient;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
@@ -10,54 +9,47 @@ public class HttpScript : MonoBehaviour
 
     public static RestClient restClient;
 
+    uint currentVillageId;
+
     void Start()
     {
         HttpClient.RestClient.Init();
         restClient = new HttpClient.RestClient();
-
-        //string httpContent = restClient.SendToWebService("TestScores", HttpClient.HttpVerb.GET);
-        //List<VillageDto> villages = Newtonsoft.Json.JsonConvert.DeserializeObject<List<VillageDto>>(httpContent);
     }
 
-    public List<string> GetSendInfoVillage()
+    public void PostVillage(uint idPlayer)
     {
+        string name = string.Empty;
+
         if (!nicknameInput.Equals(string.Empty))
         {
-            List<string> strings = new();
-
-            strings.Add(nicknameInput.text);
-
-            return strings;
+            name = nicknameInput.text;
         }
-        else
+
+        if (name != string.Empty)
         {
-            return null;
-        }
-    }
+            var dtovill= new VillageDto
+            {
+                IdPlayer = idPlayer,
+                Name = name
+            };
 
-    public void PostVillage()
-    {
-        List<string> strings = GetSendInfoVillage();
-
-        if (strings != null)
-        {
-
-            VillageDto village = new();
-            village.Id = uint.Parse(strings[0]);//ID
-            village.IdPlayer = uint.Parse(strings[1]);//ID Player
-            village.Name = strings[2];//Name
-
-            restClient.SendToWebService("PostVillage", HttpClient.HttpVerb.POST, village );
-
+            restClient.SendToWebService("PostVillage", HttpClient.HttpVerb.POST, dtovill);
             GetComponentInParent<Canvas>().enabled = false;
         }
     }
 
-    public void AddBuildingInVillage()
+    public void PostBuilding(BatType type, int hp, int posX, int posY)
     {
         var dtobuild = new BuildingDto
         {
-
+            IdVillage = currentVillageId,
+            Type = type,
+            hp = hp,
+            positionX = posX,
+            positionY = posY
         };
+
+        restClient.SendToWebService("PostBuilding", HttpClient.HttpVerb.POST, dtobuild);
     }
 }
