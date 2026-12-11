@@ -15,7 +15,7 @@ public class BuildingDto
     public int Id;
 
     [JsonInclude]
-    public int IdVillage;
+    public uint IdVillage;
 
     [JsonInclude]
     public BatType Type;
@@ -24,6 +24,9 @@ public class BuildingDto
     public int hp;
 
     [JsonInclude]
-    public Vector2 Position;
+    public int positionX;
+
+    [JsonInclude]
+    public int positionY;
 
 }
