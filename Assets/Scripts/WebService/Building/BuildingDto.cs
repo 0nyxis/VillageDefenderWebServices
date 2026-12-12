@@ -1,6 +1,4 @@
 using System.Text.Json.Serialization;
-using System.Xml.Linq;
-using UnityEngine;
 
 public enum BatType
 {
@@ -38,6 +36,7 @@ public class BuildingDto
         IdVillage = 0;
         Type = BatType.None;
         hp = 0;
-        Position = Vector2.zero;
+        positionX = 0;
+        positionY = 0;
     }
 }

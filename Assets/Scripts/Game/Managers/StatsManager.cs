@@ -54,16 +54,20 @@ public class StatsManager : MonoBehaviour
         BuildingDto buildingFour = new BuildingDto();
 
         buildingOne.Id = 1;
-        buildingOne.Position = new Vector2(1, 5);
+        buildingOne.positionX = 1;
+        buildingOne.positionY = 5;
 
         buildingTwo.Id = 2;
-        buildingTwo.Position = new Vector2(2, 7);
+        buildingTwo.positionX = 2;
+        buildingTwo.positionY = 7;
 
         buildingThree.Id = 3;
-        buildingThree.Position = new Vector2(5, 2);
+        buildingThree.positionX = 5;
+        buildingThree.positionY = 2;
 
         buildingFour.Id = 4;
-        buildingFour.Position = new Vector2(7, 9);
+        buildingFour.positionX = 7;
+        buildingFour.positionY = 9;
 
         buildings.Add(buildingOne);
         buildings.Add(buildingTwo);

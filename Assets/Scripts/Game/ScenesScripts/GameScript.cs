@@ -102,7 +102,7 @@ public class GameScript : MonoBehaviour
 
         foreach (var building in StatsManager.Instance.GetBuildings())
         {
-            cells[(int)building.Position.x][(int)building.Position.y].building = building;
+            cells[(int)building.positionX][(int)building.positionY].building = building;
         }
     }
 }
