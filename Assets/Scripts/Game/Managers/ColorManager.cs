@@ -1,7 +1,6 @@
 
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class ColorManager : MonoBehaviour
 {
@@ -23,7 +22,8 @@ public class ColorManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    Dictionary<string, Color> palette = new Dictionary<string, Color>()
+
+    [SerializeField] Dictionary<string, Color> palette = new Dictionary<string, Color>()
 {
     { "P_DarkGreen", new Color(0.1216f, 0.1412f, 0.0392f, 1f) },
     { "P_Green", new Color(0.2235f, 0.3412f, 0.1098f, 1f) },

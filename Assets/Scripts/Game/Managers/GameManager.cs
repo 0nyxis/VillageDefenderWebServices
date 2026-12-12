@@ -3,13 +3,10 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+[RequireComponent(typeof(ColorManager), typeof(StatsManager))]
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
-
-    private LoadScript loadScript;
-    private MenuScript menuScript;
-    private GameScript gameScript;
 
     private bool isLoading;
 
@@ -30,51 +27,16 @@ public class GameManager : MonoBehaviour
 
     private void InitializeLoad()
     {
-        gameObject.AddComponent<ColorManager>();
-        gameObject.AddComponent<StatsManager>();
-
-        LoadLoad();
+        LoadScene("Menu");
     }
 
-    public void LoadLoad()
+    public void LoadScene(string _name)
     {
         if (isLoading) return;
-        StartCoroutine(LoadSceneRoutine("Load", LaunchLoad));
+        StartCoroutine(LoadSceneRoutine(_name));
     }
 
-    public void LoadMenu()
-    {
-        if (isLoading) return;
-        StartCoroutine(LoadSceneRoutine("Menu", LaunchMenu));
-    }
-
-    public void LoadGame()
-    {
-        if (isLoading) return;
-        StartCoroutine(LoadSceneRoutine("Game", LaunchGame));
-    }
-
-    private void LaunchLoad()
-    {
-        GameObject load = new GameObject("Load");
-        loadScript = load.AddComponent<LoadScript>();
-    }
-
-    private void LaunchMenu()
-    {
-        GameObject menu = new GameObject("Menu");
-        menuScript = menu.AddComponent<MenuScript>();
-    }
-
-    private void LaunchGame()
-    {
-        StatsManager.Instance.LoadGameStats();
-
-        GameObject game = new GameObject("Game");
-        gameScript = game.AddComponent<GameScript>();
-    }
-
-    private IEnumerator LoadSceneRoutine(string sceneName, System.Action onLoaded)
+    private IEnumerator LoadSceneRoutine(string sceneName)
     {
         isLoading = true;
 
@@ -84,8 +46,6 @@ public class GameManager : MonoBehaviour
         {
             yield return null;
         }
-
-        onLoaded?.Invoke();
 
         isLoading = false;
     }
