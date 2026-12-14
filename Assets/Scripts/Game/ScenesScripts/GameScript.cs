@@ -33,6 +33,7 @@ public class GameScript : MonoBehaviour
     private Vector3 cameraOffset = Vector3.zero;
     private Vector3 villageOffset = Vector3.zero;
     private List<GameObject> builds;
+    private Dictionary<ResourcesType, int> resources;
 
     // Case sélectionnée dans le village
     private bool isSelected = false;
@@ -78,6 +79,10 @@ public class GameScript : MonoBehaviour
         // PlaceBuildingsFromServer() est déjà écrite plus bas : elle pose chaque BuildingDto
         // (Type -> prefab, positionX/positionY -> case de la grille) SANS renvoyer de POST.
         // ===================================================================================
+
+        resources[ResourcesType.Wood] = 150;
+        resources[ResourcesType.Stone] = 150;
+        resources[ResourcesType.Gold] = 150;
 
         CreateSelectionMarker();
         CreateBuildButtons();
