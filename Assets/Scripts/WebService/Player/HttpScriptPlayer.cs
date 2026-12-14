@@ -25,68 +25,51 @@ public class HttpScriptPlayer : MonoBehaviour
 
     }
 
-    public void CreateAccount()
+    public bool CreateAccount(string _username, string _password)
     {
-        // TODO replace string getter
-        List<string> strings = new List<string>();//sendButton.GetSendInfo();
+        bool result = false;
 
-        if (strings != null)
+        if (_username != null && _password != null)
         {
 
             Player player = new();
-            player.Username = strings[0];//Nickname
-            player.Password = strings[1];//Value
+            player.Username = _username;//Nickname
+            player.Password = _password;//Value
 
-            restClient.SendToWebService("CreateAccount", HttpClient.HttpVerb.POST, player);
-
-
-            //sendButton.listscoreScript.PopulateBestScoreList();
-            //sendButton.GetComponentInParent<Canvas>().enabled = false;
-
-            ////affichage console
-            //string httpContent = restClient.SendToWebService("TestScores", HttpClient.HttpVerb.GET);
-
-            //List<Score> scores = Newtonsoft.Json.JsonConvert.DeserializeObject<List<Score>>(httpContent);
-
-            //foreach (Score scored in scores)
-            //{
-            //    Debug.Log(scored.Nickname);
-            //}
+            result = bool.Parse(restClient.SendToWebService("CreateAccount", HttpClient.HttpVerb.POST, player));
         }
+
+        return result;
     }
 
-    public void Login()
+    public Player Login(string _username, string _password)
     {
-        List<string> strings = new List<string>();//sendButton.GetSendInfo();
-
-        if (strings != null)
+        if (_username != null && _password != null)
         {
-
             Player player = new();
-            player.Username = strings[0];//Nickname
-            player.Password = strings[1];//Value
+            player.Username = _username;//Nickname
+            player.Password = _password;//Value
 
-            string result = restClient.SendToWebService("Login", HttpClient.HttpVerb.POST, player);
+            string result = restClient.SendToWebService("Login", HttpClient.HttpVerb.GET, player);
 
-            if (result != null)
+            if (result == null)
             {
-                Debug.Log(result);
-
-                //Show it on screen too
+                return null;
             }
             else
             {
                 player = Newtonsoft.Json.JsonConvert.DeserializeObject<Player>(result);
-                
-                // do login completed
-                // like give out proper info
+
+                return player;
             }
 
             //sendButton.GetComponentInParent<Canvas>().enabled = false;
         }
+
+        return null;
     }
 
-    public Player? GetPlayer(string name)
+    public Player GetPlayer(string name)
     {
         if (name == null)
         {
