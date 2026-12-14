@@ -8923,10 +8923,10 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
+  m_fontSize: 35.5
   m_fontSizeBase: 36
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
@@ -9536,10 +9536,10 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
+  m_fontSize: 35.5
   m_fontSizeBase: 36
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
@@ -9762,10 +9762,10 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
+  m_fontSize: 35.5
   m_fontSizeBase: 36
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
@@ -11501,10 +11501,10 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
+  m_fontSize: 35.5
   m_fontSizeBase: 36
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
@@ -12324,9 +12324,25 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 562101689}
     - target: {fileID: 3382962252428531049, guid: 7d34b1acb7a8c754580963e8b08a9966, type: 3}
+      propertyPath: foodText
+      value: 
+      objectReference: {fileID: 1630163397}
+    - target: {fileID: 3382962252428531049, guid: 7d34b1acb7a8c754580963e8b08a9966, type: 3}
+      propertyPath: goldText
+      value: 
+      objectReference: {fileID: 1800124388}
+    - target: {fileID: 3382962252428531049, guid: 7d34b1acb7a8c754580963e8b08a9966, type: 3}
+      propertyPath: woodText
+      value: 
+      objectReference: {fileID: 1764335304}
+    - target: {fileID: 3382962252428531049, guid: 7d34b1acb7a8c754580963e8b08a9966, type: 3}
       propertyPath: rtVillage
       value: 
       objectReference: {fileID: 2103724330}
+    - target: {fileID: 3382962252428531049, guid: 7d34b1acb7a8c754580963e8b08a9966, type: 3}
+      propertyPath: stoneText
+      value: 
+      objectReference: {fileID: 2080247253}
     - target: {fileID: 3382962252428531049, guid: 7d34b1acb7a8c754580963e8b08a9966, type: 3}
       propertyPath: rtVillageOutside
       value: 
@@ -12339,22 +12355,6 @@ PrefabInstance:
       propertyPath: buildButtonsContainer
       value: 
       objectReference: {fileID: 1598070410}
-    - target: {fileID: 3382962252428531049, guid: 7d34b1acb7a8c754580963e8b08a9966, type: 3}
-      propertyPath: woodText
-      value: 
-      objectReference: {fileID: 1764335304}
-    - target: {fileID: 3382962252428531049, guid: 7d34b1acb7a8c754580963e8b08a9966, type: 3}
-      propertyPath: stoneText
-      value: 
-      objectReference: {fileID: 2080247253}
-    - target: {fileID: 3382962252428531049, guid: 7d34b1acb7a8c754580963e8b08a9966, type: 3}
-      propertyPath: goldText
-      value: 
-      objectReference: {fileID: 1800124388}
-    - target: {fileID: 3382962252428531049, guid: 7d34b1acb7a8c754580963e8b08a9966, type: 3}
-      propertyPath: foodText
-      value: 
-      objectReference: {fileID: 1630163397}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

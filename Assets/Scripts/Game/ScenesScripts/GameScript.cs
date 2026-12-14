@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using static UnityEditor.PlayerSettings;
 
 
 public class GameScript : MonoBehaviour
@@ -126,6 +127,22 @@ public class GameScript : MonoBehaviour
         else
         {
             DeselectTile();
+        }
+
+        for (int x = 0; x < villageGrid.Length; x++)
+        {
+            for (int z = 0; z < villageGrid.GetLength(x); z++)
+            {
+                if (villageGrid[x, z].GetComponent<Build>().lifePoint <= 0)
+                {
+                    GameObject temp = villageGrid[x, z];
+                    GameObject emptyPrefab = builds.Find(b => b.name == EmptyBuildName);
+                    GameObject temptemp = Instantiate(emptyPrefab, new Vector3(cameraOffset.x + x, 0f, cameraOffset.y + z), Quaternion.identity, transform);
+                    temptemp.name = $"A_Empty_{x}_{z}";
+                    villageGrid[x, z] = temptemp;
+                    Destroy(temp);
+                }
+            }
         }
     }
 
