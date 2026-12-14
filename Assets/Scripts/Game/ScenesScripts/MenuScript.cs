@@ -22,6 +22,7 @@ public class MenuScript : MonoBehaviour
 
     [Header("Webservices")]
     [SerializeField] HttpScriptPlayer httpPlayer;
+    [SerializeField] bool skipLogin = false;
 
     // [HTTP] Référence vers le script de requêtes joueur (WebService/Player/HttpScriptPlayer.cs).
     // Il faut le poser sur un GameObject de la scène (ou sur Manager(s)) : c'est son Start()
@@ -70,6 +71,13 @@ public class MenuScript : MonoBehaviour
         // En attendant : connexion locale sans serveur, pour pouvoir tester le jeu.
         // ===================================================================================
 
+        if (skipLogin)
+        {
+            Player offlinePlayer = new Player { Username = username };
+            OnLoggedIn(offlinePlayer);
+            return;
+        }
+
         if (httpPlayer)
         {
             Player connectedPlayer = httpPlayer.Login(username, password);
@@ -83,9 +91,6 @@ public class MenuScript : MonoBehaviour
                 SetStatus("Pseudo ou mot de passe incorrect.", true);
             }
         }
-
-        //Player offlinePlayer = new Player { Username = username };
-        //OnLoggedIn(offlinePlayer);
     }
 
     private void OnCreateAccountClicked()
