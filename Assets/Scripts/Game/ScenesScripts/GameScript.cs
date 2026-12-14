@@ -1,9 +1,11 @@
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using static UnityEditor.PlayerSettings;
 
 
 public class GameScript : MonoBehaviour
@@ -19,6 +21,12 @@ public class GameScript : MonoBehaviour
     [Header("Build buttons")]
     [SerializeField] private BuildButton buildButtonPrefab;
     [SerializeField] private RectTransform buildButtonsContainer;
+
+    [Header("Resources UI (textes dans Builds)")]
+    [SerializeField] private TMP_Text woodText;
+    [SerializeField] private TMP_Text stoneText;
+    [SerializeField] private TMP_Text goldText;
+    [SerializeField] private TMP_Text foodText;
 
     // [HTTP] Référence vers le script de requêtes du village (WebService/Village/HttpScriptVillage.cs).
     // Attention : la classe s'appelle "HttpScript" alors que le fichier s'appelle "HttpScriptVillage" ;
@@ -86,7 +94,7 @@ public class GameScript : MonoBehaviour
 
         CreateSelectionMarker();
         CreateBuildButtons();
-        RefreshBuildButtons();
+        RefreshResourcesUI();
     }
 
     // Update is called once per frame
@@ -119,6 +127,22 @@ public class GameScript : MonoBehaviour
         else
         {
             DeselectTile();
+        }
+
+        for (int x = 0; x < villageGrid.Length; x++)
+        {
+            for (int z = 0; z < villageGrid.GetLength(x); z++)
+            {
+                if (villageGrid[x, z].GetComponent<Build>().lifePoint <= 0)
+                {
+                    GameObject temp = villageGrid[x, z];
+                    GameObject emptyPrefab = builds.Find(b => b.name == EmptyBuildName);
+                    GameObject temptemp = Instantiate(emptyPrefab, new Vector3(cameraOffset.x + x, 0f, cameraOffset.y + z), Quaternion.identity, transform);
+                    temptemp.name = $"A_Empty_{x}_{z}";
+                    villageGrid[x, z] = temptemp;
+                    Destroy(temp);
+                }
+            }
         }
     }
 
@@ -234,18 +258,36 @@ public class GameScript : MonoBehaviour
         // On paie puis on pose le building
         if (cost != null) cost.TryPay(resources);
         PlaceBuildAt(_buildPrefab, _tile);
-        RefreshBuildButtons();
+        RefreshResourcesUI();
         return true;
     }
 
-    // Met à jour la couleur du prix de chaque bouton selon les ressources actuelles
-    // (à rappeler à chaque fois que les ressources changent)
-    private void RefreshBuildButtons()
+    // Met à jour l'UI liée aux ressources : textes Wood/Stone/Gold/Food
+    // et couleur du prix de chaque bouton (à rappeler à chaque fois que les ressources changent)
+    private void RefreshResourcesUI()
     {
+        RefreshResourceTexts();
+
         foreach (BuildButton button in buildButtons)
         {
             button.RefreshAffordable(resources);
         }
+    }
+
+    private void RefreshResourceTexts()
+    {
+        SetResourceText(woodText, ResourcesType.Wood);
+        SetResourceText(stoneText, ResourcesType.Stone);
+        SetResourceText(goldText, ResourcesType.Gold);
+        SetResourceText(foodText, ResourcesType.Food);
+    }
+
+    private void SetResourceText(TMP_Text _text, ResourcesType _type)
+    {
+        if (!_text) return;
+
+        resources.TryGetValue(_type, out int amount);
+        _text.text = $"{_type} : {amount}";
     }
 
     // Pose visuellement le building sur la case (aucune requête ici)
