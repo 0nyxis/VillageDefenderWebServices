@@ -50,7 +50,7 @@ public class HttpScriptPlayer : MonoBehaviour
             player.Username = _username;//Nickname
             player.Password = _password;//Value
 
-            string result = restClient.SendToWebService("Login", HttpClient.HttpVerb.GET, player);
+            string result = restClient.SendToWebService("Login", HttpClient.HttpVerb.POST, player);
 
             if (result == null)
             {
