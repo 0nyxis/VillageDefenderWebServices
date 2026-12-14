@@ -1,4 +1,6 @@
+using System;
 using TMPro;
+using UnityEditor.Rendering;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -17,6 +19,9 @@ public class MenuScript : MonoBehaviour
 
     [Header("Main menu")]
     [SerializeField] private TMP_Text welcomeText;
+
+    [Header("Webservices")]
+    [SerializeField] HttpScriptPlayer httpPlayer;
 
     // [HTTP] Référence vers le script de requêtes joueur (WebService/Player/HttpScriptPlayer.cs).
     // Il faut le poser sur un GameObject de la scène (ou sur Manager(s)) : c'est son Start()
@@ -64,8 +69,23 @@ public class MenuScript : MonoBehaviour
         //
         // En attendant : connexion locale sans serveur, pour pouvoir tester le jeu.
         // ===================================================================================
-        Player offlinePlayer = new Player { Username = username };
-        OnLoggedIn(offlinePlayer);
+
+        if (httpPlayer)
+        {
+            Player connectedPlayer = httpPlayer.Login(username, password);
+
+            if (connectedPlayer != null)
+            {
+                OnLoggedIn(connectedPlayer);
+            }
+            else
+            {
+                SetStatus("Pseudo ou mot de passe incorrect.", true);
+            }
+        }
+
+        //Player offlinePlayer = new Player { Username = username };
+        //OnLoggedIn(offlinePlayer);
     }
 
     private void OnCreateAccountClicked()
@@ -89,6 +109,24 @@ public class MenuScript : MonoBehaviour
         // Penser aussi à créer son village : HttpScript.PostVillage(player.Id)
         // (WebService/Village/HttpScriptVillage.cs).
         // ===================================================================================
+        if (httpPlayer)
+        {
+            bool created = httpPlayer.CreateAccount(username, password);
+
+            if (created)
+            {
+                SetStatus("Compte créé, vous pouvez vous connecter.", false);
+
+                //TODO CREATE VILLAGE AND RELATED SERVICES
+            }
+            else
+            {
+                SetStatus("Ce pseudo est déjà pris.", true);
+            }
+
+            return;
+        }
+
         SetStatus("Création de compte pas encore reliée au serveur.", true);
     }
 
