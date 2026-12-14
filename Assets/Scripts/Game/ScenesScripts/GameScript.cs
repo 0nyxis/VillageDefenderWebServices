@@ -33,7 +33,7 @@ public class GameScript : MonoBehaviour
     private Vector3 cameraOffset = Vector3.zero;
     private Vector3 villageOffset = Vector3.zero;
     private List<GameObject> builds;
-    private Dictionary<ResourcesType, int> resources;
+    private readonly Dictionary<ResourcesType, int> resources = new Dictionary<ResourcesType, int>();
 
     // Case sélectionnée dans le village
     private bool isSelected = false;
@@ -86,6 +86,7 @@ public class GameScript : MonoBehaviour
 
         CreateSelectionMarker();
         CreateBuildButtons();
+        RefreshBuildButtons();
     }
 
     // Update is called once per frame
@@ -201,6 +202,14 @@ public class GameScript : MonoBehaviour
             return false;
         }
 
+        // Coût du building : on vérifie qu'on a les ressources AVANT de poser quoi que ce soit
+        BuildCost cost = _buildPrefab.GetComponent<BuildCost>();
+        if (cost != null && !cost.CanAfford(resources))
+        {
+            Debug.Log($"Pas assez de ressources pour construire {BuildButton.GetDisplayName(_buildPrefab.name)} ({cost.GetCostText()}).");
+            return false;
+        }
+
         // ===================================================================================
         // [HTTP] TROU 2 — Enregistrer le building sur le serveur
         // -----------------------------------------------------------------------------------
@@ -222,8 +231,21 @@ public class GameScript : MonoBehaviour
         //     PlaceBuildAt() et ne poser le building que si elle réussit.
         // ===================================================================================
 
+        // On paie puis on pose le building
+        if (cost != null) cost.TryPay(resources);
         PlaceBuildAt(_buildPrefab, _tile);
+        RefreshBuildButtons();
         return true;
+    }
+
+    // Met à jour la couleur du prix de chaque bouton selon les ressources actuelles
+    // (à rappeler à chaque fois que les ressources changent)
+    private void RefreshBuildButtons()
+    {
+        foreach (BuildButton button in buildButtons)
+        {
+            button.RefreshAffordable(resources);
+        }
     }
 
     // Pose visuellement le building sur la case (aucune requête ici)
