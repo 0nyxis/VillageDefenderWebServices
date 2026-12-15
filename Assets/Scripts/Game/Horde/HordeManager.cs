@@ -24,18 +24,45 @@ public class HordeManager : MonoBehaviour
 
     public void StartWave()
     {
-        position = GetRandomPos();
+        int randDir = Random.Range(1, 5);
+
+        position = GetRandomPos(randDir);
         for (int i = 0; i < nbOfEnnemies; i++)
         {
-            Instantiate(ennemies, position, transform.rotation, transform);
+            Vector3 pos = position + GetSmallOffset(randDir);
+            pos.x = Mathf.Clamp(pos.x, 21, 61);
+            pos.z = Mathf.Clamp(pos.z, 21, 61);
+
+            Instantiate(ennemies, pos, transform.rotation, transform);
         }
     }
 
-    Vector3 GetRandomPos()
+    Vector3 GetSmallOffset(int dir)
+    {
+        switch (dir)
+        {
+            // North Offset
+            case 1:
+                return new Vector3(Random.Range(-6, 6), 0, 0);
+            // East Offset
+            case 2:
+                return new Vector3(0, 0, Random.Range(-6, 6));
+            // South Offset
+            case 3:
+                return new Vector3(Random.Range(-6, 6), 0, 0);
+            // West Offset
+            case 4:
+                return new Vector3(0, 0, Random.Range(-6, 6));
+            default:
+                return Vector3.zero;
+        }
+    }
+
+    Vector3 GetRandomPos(int direction)
     {
         Vector3 randPos = new Vector3(21, 0, 21);
 
-        switch (Random.Range(1, 5))
+        switch (direction)
         {
             // Spawning North
             case 1:
