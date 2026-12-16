@@ -23,6 +23,8 @@ public class MenuScript : MonoBehaviour
     [Header("Webservices")]
     [SerializeField] HttpScriptPlayer httpPlayer;
     [SerializeField] bool skipLogin = false;
+    [SerializeField] private HttpScriptVillage httpVillage;
+
 
     // [HTTP] Référence vers le script de requêtes joueur (WebService/Player/HttpScriptPlayer.cs).
     // Il faut le poser sur un GameObject de la scène (ou sur Manager(s)) : c'est son Start()
@@ -30,7 +32,6 @@ public class MenuScript : MonoBehaviour
     // Puis décommenter :
     // [SerializeField] private HttpScriptPlayer httpPlayer;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         if (loginButton) loginButton.onClick.AddListener(OnLoginClicked);
@@ -111,9 +112,8 @@ public class MenuScript : MonoBehaviour
         //   if (!created) { SetStatus("Ce pseudo est déjà pris.", true); return; }
         //   SetStatus("Compte créé, vous pouvez vous connecter.", false);
         //
-        // Penser aussi à créer son village : HttpScript.PostVillage(player.Id)
-        // (WebService/Village/HttpScriptVillage.cs).
         // ===================================================================================
+        
         if (httpPlayer)
         {
             bool created = httpPlayer.CreateAccount(username, password);
@@ -122,7 +122,11 @@ public class MenuScript : MonoBehaviour
             {
                 SetStatus("Compte créé, vous pouvez vous connecter.", false);
 
-                //TODO CREATE VILLAGE AND RELATED SERVICES
+                Player newPlayer = httpPlayer.Login(username, password);
+                if (newPlayer != null && httpVillage != null)
+                {
+                    httpVillage.PostVillage(newPlayer.Id, $"Village de {username}");
+                }
             }
             else
             {
@@ -141,6 +145,12 @@ public class MenuScript : MonoBehaviour
 
         // [HTTP] Optionnel : HttpScriptPlayer.GetPlayer(username) pour récupérer l'Id du joueur
         // si la réponse du LogIn ne le contient pas (GetPlayer a aussi le test "result != null" inversé).
+        
+        if (httpVillage != null)
+        {
+            StatsManager.Instance.LoadGameStats(httpVillage);
+        }
+
 
         if (passwordInput) passwordInput.text = string.Empty;
         SetStatus(string.Empty, false);

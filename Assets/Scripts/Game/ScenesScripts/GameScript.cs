@@ -28,11 +28,8 @@ public class GameScript : MonoBehaviour
     [SerializeField] private TMP_Text goldText;
     [SerializeField] private TMP_Text foodText;
 
-    // [HTTP] Référence vers le script de requêtes du village (WebService/Village/HttpScriptVillage.cs).
-    // Attention : la classe s'appelle "HttpScript" alors que le fichier s'appelle "HttpScriptVillage" ;
-    // Unity refuse d'ajouter un MonoBehaviour dont le nom ne correspond pas au fichier.
-    // Il faudra que l'équipe WebService renomme l'un des deux, puis décommenter :
-    // [SerializeField] private HttpScript httpVillage;
+    [SerializeField] private HttpScriptVillage httpVillage;
+    private readonly Dictionary<Vector2Int, BuildingDto> serverBuildingsByTile = new Dictionary<Vector2Int, BuildingDto>();
 
     private GameObject[,] villageGrid;
     private bool[,] occupiedGrid;
@@ -71,22 +68,11 @@ public class GameScript : MonoBehaviour
         LoadBuilds();
         BuildVillage(VillageSize);
 
-        // ===================================================================================
-        // [HTTP] TROU 1 — Charger le village du joueur depuis le serveur
-        // -----------------------------------------------------------------------------------
-        // Ce qui existe côté WebService :
-        //   - Il n'y a PAS encore de requête "GetVillage" / "GetBuildings" (que des POST/PUT).
-        //   - StatsManager.LoadGameStats() est déjà prévu pour remplir villageStats + buildingStats
-        //     (c'est lui qui fera la requête, voir TROU dans StatsManager.cs).
-        //   - StatsManager.GetBuildings() renvoie pour l'instant un faux village (FakeVillage).
-        //
-        // À brancher quand la route existera :
-        //   StatsManager.Instance.LoadGameStats();
-        //   PlaceBuildingsFromServer(StatsManager.Instance.GetBuildings());
-        //
-        // PlaceBuildingsFromServer() est déjà écrite plus bas : elle pose chaque BuildingDto
-        // (Type -> prefab, positionX/positionY -> case de la grille) SANS renvoyer de POST.
-        // ===================================================================================
+        if (StatsManager.Instance != null && httpVillage != null)
+        {
+            StatsManager.Instance.LoadGameStats(httpVillage);
+            PlaceBuildingsFromServer(StatsManager.Instance.GetBuildings());
+        }
 
         resources[ResourcesType.Wood] = 150;
         resources[ResourcesType.Stone] = 150;
@@ -129,17 +115,32 @@ public class GameScript : MonoBehaviour
             DeselectTile();
         }
 
-        for (int x = 0; x < villageGrid.Length; x++)
+        for (int x = 0; x < villageGrid.GetLength(0); x++)
         {
-            for (int z = 0; z < villageGrid.GetLength(x); z++)
+            for (int z = 0; z < villageGrid.GetLength(1); z++)
             {
-                if (villageGrid[x, z].GetComponent<Build>().lifePoint <= 0)
+                Build buildComp = villageGrid[x, z].GetComponent<Build>();
+                if (buildComp == null) continue;
+
+                Vector2Int tiles = new Vector2Int(x, z);
+                if (serverBuildingsByTile.TryGetValue(tile, out BuildingDto dto) && dto.hp != buildComp.lifePoint)
+                {
+                    int newHp = Mathf.Max(0, buildComp.lifePoint);
+                    if (httpVillage != null)
+                    {
+                        httpVillage.UpdateBuildingHp(dto, newHp);
+                    }
+                }
+
+                if (buildComp.lifePoint <= 0 && occupiedGrid[x, z])
                 {
                     GameObject temp = villageGrid[x, z];
                     GameObject emptyPrefab = builds.Find(b => b.name == EmptyBuildName);
-                    GameObject temptemp = Instantiate(emptyPrefab, new Vector3(cameraOffset.x + x, 0f, cameraOffset.y + z), Quaternion.identity, transform);
+                    GameObject temptemp = Instantiate(emptyPrefab, GetTilePosition(x, z), Quaternion.identity, transform);
                     temptemp.name = $"A_Empty_{x}_{z}";
                     villageGrid[x, z] = temptemp;
+                    occupiedGrid[x, z] = false;
+                    serverBuildingsByTile.Remove(tiles);
                     Destroy(temp);
                 }
             }
@@ -234,26 +235,20 @@ public class GameScript : MonoBehaviour
             return false;
         }
 
-        // ===================================================================================
-        // [HTTP] TROU 2 — Enregistrer le building sur le serveur
-        // -----------------------------------------------------------------------------------
-        // Fonction WebService : HttpScript.PostBuilding(BatType type, int hp, int posX, int posY)
-        //   (classe "HttpScript" dans WebService/Village/HttpScriptVillage.cs)
-        //   -> POST "PostBuilding" avec un BuildingDto { IdVillage, Type, hp, positionX, positionY }
-        //
-        // À brancher :
-        //   BatType type = GetBatType(_buildPrefab.name);
-        //   httpVillage.PostBuilding(type, /* hp */ 100, _tile.x, _tile.y);
-        //
-        // À savoir avant de brancher :
-        //   - positionX = _tile.x et positionY = _tile.y (la grille est en X/Z côté Unity).
-        //   - PostBuilding utilise "currentVillageId", qui n'est encore rempli nulle part :
-        //     il faudra que PostVillage / le login le renseignent, sinon IdVillage = 0.
-        //   - Aucune valeur de hp n'existe côté jeu pour l'instant (100 = valeur d'exemple).
-        //   - SendToWebService est synchrone : le jeu se fige pendant la requête.
-        //   - Si le serveur doit pouvoir refuser la construction, faire la requête AVANT
-        //     PlaceBuildAt() et ne poser le building que si elle réussit.
-        // ===================================================================================
+        BatType type = GetBatType(_buildPrefab.name);
+        int initialHp = _buildPrefab.GetComponent<Build>() != null ? _buildPrefab.GetComponent<Build>().lifePoint : 100;
+
+        if (httpVillage != null && StatsManager.Instance != null && type != BatType.None)
+        {
+            httpVillage.PostBuilding(StatsManager.Instance.CurrentVillageId, type, initialHp, _tile.x, _tile.y);
+
+            StatsManager.Instance.LoadGameStats(httpVillage);
+            BuildingDto createdDto = StatsManager.Instance.GetBuildings().Find(b => b.positionX == _tile.x && b.positionY == _tile.y);
+            if (createdDto != null)
+            {
+                serverBuildingsByTile[_tile] = createdDto;
+            }
+        }
 
         // On paie puis on pose le building
         if (cost != null) cost.TryPay(resources);
@@ -361,6 +356,7 @@ public class GameScript : MonoBehaviour
             }
 
             PlaceBuildAt(prefab, tile);
+            serverBuildingsByTile[tile] = dto;
         }
     }
 

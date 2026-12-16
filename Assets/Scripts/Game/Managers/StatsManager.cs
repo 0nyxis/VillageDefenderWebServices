@@ -12,6 +12,8 @@ public class StatsManager : MonoBehaviour
     public Player CurrentPlayer { get; private set; }
     public bool IsLoggedIn => CurrentPlayer != null;
 
+    public uint CurrentVillageId => villageStats != null ? villageStats.Id : 0;
+
     private void Awake()
     {
         // Vérifie si une instance existe déjà
@@ -53,33 +55,27 @@ public class StatsManager : MonoBehaviour
         // ===================================================================================
     }
 
-    public void LoadGameStats()
+    public void LoadGameStats(HttpScriptVillage httpVillage)
     {
         if (villageStats != null) villageStats.Empty();
         if (buildingStats != null) buildingStats.Clear();
 
-        // ===================================================================================
-        // [HTTP] TROU — Village + buildings du joueur connecté
-        // -----------------------------------------------------------------------------------
-        // Il n'existe PAS encore de route GET pour le village ni pour les buildings :
-        // WebService ne propose que PostVillage (POST) et PostBuilding (POST).
-        //
-        // Quand elles existeront (noms à confirmer avec l'équipe WebService) :
-        //   uint idPlayer = CurrentPlayer.Id;
-        //   string villageJson = HttpScriptPlayer.restClient.SendToWebService("GetVillage", HttpClient.HttpVerb.GET, null, "?idPlayer=" + idPlayer);
-        //   villageStats = Newtonsoft.Json.JsonConvert.DeserializeObject<VillageDto>(villageJson);
-        //
-        //   string buildingsJson = HttpScriptPlayer.restClient.SendToWebService("GetBuildings", HttpClient.HttpVerb.GET, null, "?idVillage=" + villageStats.Id);
-        //   buildingStats = Newtonsoft.Json.JsonConvert.DeserializeObject<List<BuildingDto>>(buildingsJson);
-        //
-        // Si le joueur n'a pas encore de village : HttpScript.PostVillage(CurrentPlayer.Id)
-        // (attention, PostVillage lit le nom dans un TMP_InputField "nicknameInput" qu'il faudra lui assigner).
-        // ===================================================================================
+        if (CurrentPlayer == null || httpVillage == null) return;
+
+        villageStats = httpVillage.GetVillageByPlayerId(CurrentPlayer.Id);
+
+        if (villageStats != null)
+        {
+            buildingStats = httpVillage.GetBuildingsByVillageId(villageStats.Id);
+        }
     }
 
     public List<BuildingDto> GetBuildings()
     {
-        // [HTTP] Remplacer par "return buildingStats;" une fois LoadGameStats() branché.
+        if (buildingStats != null && buildingStats.Count > 0)
+        {
+            return buildingStats;
+        }
         return FakeVillage();
     }
 
