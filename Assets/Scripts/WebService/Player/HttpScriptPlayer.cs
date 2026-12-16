@@ -1,8 +1,6 @@
 using HttpClient;
 using System.Collections.Generic;
-using System.Net.Http;
 using UnityEngine;
-using UnityEngine.SocialPlatforms.Impl;
 
 public class HttpScriptPlayer : MonoBehaviour
 {

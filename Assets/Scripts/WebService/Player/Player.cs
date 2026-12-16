@@ -1,5 +1,4 @@
 using System.Text.Json.Serialization;
-using UnityEngine;
 
 public class Player
 {
@@ -11,13 +10,4 @@ public class Player
 
     [JsonInclude]
     public string Password = string.Empty;
-}
-
-public enum ResourcesType
-{
-    Wood,
-    Stone,
-    Gold,
-    Food,
-    Iron
 }
