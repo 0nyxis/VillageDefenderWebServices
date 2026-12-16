@@ -142,7 +142,7 @@ namespace HttpClient
             {
                 this.Content = Newtonsoft.Json.JsonConvert.SerializeObject(jsonSerializableObject);
             }
-            return SendRequest(parameters);
+            return SendRequest();
         }
     }
 }

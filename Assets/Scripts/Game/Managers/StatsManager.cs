@@ -68,15 +68,18 @@ public class StatsManager : MonoBehaviour
         {
             buildingStats = httpVillage.GetBuildingsByVillageId(villageStats.Id);
         }
+        Debug.Log($"[STATS] Village chargé = {(villageStats != null ? villageStats.Id.ToString() : "NULL")}, Bâtiments = {(buildingStats != null ? buildingStats.Count : 0)}");
     }
 
     public List<BuildingDto> GetBuildings()
     {
-        if (buildingStats != null && buildingStats.Count > 0)
-        {
-            return buildingStats;
-        }
-        return FakeVillage();
+        return buildingStats ?? new List<BuildingDto>();
+
+        //if (buildingStats != null && buildingStats.Count > 0)
+        //{
+        //    return buildingStats;
+        //}
+        //return FakeVillage();
     }
 
     private List<BuildingDto> FakeVillage()

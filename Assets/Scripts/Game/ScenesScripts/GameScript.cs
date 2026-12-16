@@ -81,6 +81,9 @@ public class GameScript : MonoBehaviour
         CreateSelectionMarker();
         CreateBuildButtons();
         RefreshResourcesUI();
+
+        Debug.Log($"[GAME] StatsManager={StatsManager.Instance != null}, httpVillage={httpVillage != null}, VillageId={(StatsManager.Instance != null ? StatsManager.Instance.CurrentVillageId : 0)}");
+
     }
 
     // Update is called once per frame
@@ -123,9 +126,11 @@ public class GameScript : MonoBehaviour
                 if (buildComp == null) continue;
 
                 Vector2Int tiles = new Vector2Int(x, z);
-                if (serverBuildingsByTile.TryGetValue(tile, out BuildingDto dto) && dto.hp != buildComp.lifePoint)
+                if (serverBuildingsByTile.TryGetValue(tiles, out BuildingDto dto) && dto.hp != buildComp.lifePoint)
                 {
                     int newHp = Mathf.Max(0, buildComp.lifePoint);
+
+                    dto.hp = newHp;
                     if (httpVillage != null)
                     {
                         httpVillage.UpdateBuildingHp(dto, newHp);
@@ -324,6 +329,8 @@ public class GameScript : MonoBehaviour
             case HomeBuildName: return BatType.House;
             case "C_Shop": return BatType.Shop;
             case "D_Tower": return BatType.Defense;
+            case "E_Forge": return BatType.Forge;
+            case "F_Chapel": return BatType.Chapel;
             default: return BatType.None; // E_Forge, F_Chapel, A_Empty...
         }
     }
@@ -335,6 +342,8 @@ public class GameScript : MonoBehaviour
             case BatType.House: return builds.Find(b => b.name == HomeBuildName);
             case BatType.Shop: return builds.Find(b => b.name == "C_Shop");
             case BatType.Defense: return builds.Find(b => b.name == "D_Tower");
+            case BatType.Forge: return builds.Find(b => b.name == "E_Forge");
+            case BatType.Chapel: return builds.Find(b => b.name == "F_Chapel");
             default: return null; // BatType.Castle : pas encore de prefab
         }
     }

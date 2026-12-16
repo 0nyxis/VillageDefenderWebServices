@@ -3389,6 +3389,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1588113165}
   - component: {fileID: 1588113164}
+  - component: {fileID: 1588113166}
   m_Layer: 0
   m_Name: WebServices
   m_TagString: Untagged
@@ -3423,6 +3424,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1588113166
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1588113163}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b8cb9913a1507445a1e4aa7cf13bc5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HttpScriptVillage
 --- !u!114 &1616256272
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3812,6 +3825,50 @@ MonoBehaviour:
   m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
   m_EffectDistance: {x: 8.5, y: -10}
   m_UseGraphicAlpha: 1
+--- !u!1 &1712725106
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1712725108}
+  - component: {fileID: 1712725107}
+  m_Layer: 0
+  m_Name: NetworkManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1712725107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1712725106}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b8cb9913a1507445a1e4aa7cf13bc5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HttpScript
+--- !u!4 &1712725108
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1712725106}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 911.56323, y: -0, z: 5413.7144}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1773970214
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4096,7 +4153,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6372387284524305829, guid: 09b2ce04cc9c00647b1d22163f89402e, type: 3}
       propertyPath: skipLogin
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6372387284524305829, guid: 09b2ce04cc9c00647b1d22163f89402e, type: 3}
       propertyPath: httpPlayer
@@ -4110,6 +4167,10 @@ PrefabInstance:
       propertyPath: statusText
       value: 
       objectReference: {fileID: 395457022}
+    - target: {fileID: 6372387284524305829, guid: 09b2ce04cc9c00647b1d22163f89402e, type: 3}
+      propertyPath: httpVillage
+      value: 
+      objectReference: {fileID: 1588113166}
     - target: {fileID: 6372387284524305829, guid: 09b2ce04cc9c00647b1d22163f89402e, type: 3}
       propertyPath: loginButton
       value: 
@@ -4891,3 +4952,4 @@ SceneRoots:
   - {fileID: 1364101080}
   - {fileID: 1425279665}
   - {fileID: 1588113165}
+  - {fileID: 1712725108}

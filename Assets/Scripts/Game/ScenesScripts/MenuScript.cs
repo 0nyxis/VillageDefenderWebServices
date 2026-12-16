@@ -151,7 +151,7 @@ public class MenuScript : MonoBehaviour
             StatsManager.Instance.LoadGameStats(httpVillage);
         }
 
-
+        Debug.Log($"[LOGIN] Player Id = {_player.Id}, Username = {_player.Username}");
         if (passwordInput) passwordInput.text = string.Empty;
         SetStatus(string.Empty, false);
         ShowPanel(true);
