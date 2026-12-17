@@ -96,10 +96,6 @@ public class GameScript : MonoBehaviour
             }
         }
 
-        //resources[ResourcesType.Wood] = 150;
-        //resources[ResourcesType.Stone] = 150;
-        //resources[ResourcesType.Gold] = 150;
-
         CreateSelectionMarker();
         CreateBuildButtons();
         RefreshResourcesUI();
@@ -467,6 +463,47 @@ public class GameScript : MonoBehaviour
     #endregion
 
     #region Setup
+
+    // Retourne le Build le plus proche de "from", ou null si aucun n'existe
+    public Build GetClosestBuild(Vector2Int from)
+    {
+        return GetClosestBuild(from, out _);
+    }
+
+    // Même chose, mais renvoie aussi sa position dans villageGrid via "buildPos" (valeur de retour à mettre dans l'appel avec 'out')
+    // buildPos vaut (-1, -1) si aucun Build n'est trouvé (et ui)
+    public Build GetClosestBuild(Vector2Int from, out Vector2Int buildPos)
+    {
+        Build closest = null;
+        buildPos = new Vector2Int(-1, -1);
+        int bestDist = int.MaxValue;
+
+        int sizeX = villageGrid.GetLength(0);
+        int sizeZ = villageGrid.GetLength(1);
+
+        for (int x = 0; x < sizeX; x++)
+        {
+            for (int z = 0; z < sizeZ; z++)
+            {
+                GameObject go = villageGrid[x, z];
+                if (go == null || !go.TryGetComponent(out Build build))
+                    continue;
+
+                Vector2Int pos = new Vector2Int(x, z);
+                int dist = (pos - from).sqrMagnitude;
+
+                // "<" strict : à égalité de distance, on garde le premier trouvé
+                if (dist < bestDist)
+                {
+                    bestDist = dist;
+                    closest = build;
+                    buildPos = pos;
+                }
+            }
+        }
+
+        return closest;
+    }
 
     void BuildVillage(float _villageSize)
     {
