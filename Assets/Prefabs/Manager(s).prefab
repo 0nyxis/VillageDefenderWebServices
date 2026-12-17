@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5398175846778517884}
   - component: {fileID: 6120458803371920517}
   - component: {fileID: 7254109836624019382}
+  - component: {fileID: 3219712980584434281}
   m_Layer: 0
   m_Name: Manager(s)
   m_TagString: Untagged
@@ -58,6 +59,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 723d77b3c924ee341b03a338d5dd300f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ColorManager
+  palette:
+  - key: P_DarkGreen
+    value: {r: 0.1216, g: 0.1412, b: 0.0392, a: 1}
+  - key: P_Green
+    value: {r: 0.2235, g: 0.3412, b: 0.1098, a: 1}
+  - key: P_LightGreen
+    value: {r: 0.6471, g: 0.549, b: 0.1529, a: 1}
+  - key: P_Yellow
+    value: {r: 0.9373, g: 0.6745, b: 0.1569, a: 1}
+  - key: P_Tan
+    value: {r: 0.9373, g: 0.8471, b: 0.6314, a: 1}
+  - key: P_DarkBlue
+    value: {r: 0.0941, g: 0.2471, b: 0.2235, a: 1}
+  - key: P_DeepBlue
+    value: {r: 0.1529, g: 0.3922, b: 0.4078, a: 1}
+  - key: P_Cyan
+    value: {r: 0.2353, g: 0.6235, b: 0.6118, a: 1}
+  - key: P_VeryDarkBrown
+    value: {r: 0.1647, g: 0.1137, b: 0.051, a: 1}
+  - key: P_DarkBrown
+    value: {r: 0.2235, g: 0.1647, b: 0.1098, a: 1}
+  - key: P_GrayBrown
+    value: {r: 0.4078, g: 0.298, b: 0.2353, a: 1}
+  - key: P_DimBrown
+    value: {r: 0.2706, g: 0.1373, b: 0.051, a: 1}
+  - key: P_LightDimBrown
+    value: {r: 0.2118, g: 0.0902, b: 0.0471, a: 1}
+  - key: P_DarkRed
+    value: {r: 0.3333, g: 0.0588, b: 0.0392, a: 1}
+  - key: P_Red
+    value: {r: 0.6078, g: 0.102, b: 0.0392, a: 1}
+  - key: P_LightBone
+    value: {r: 0.949, g: 0.9216, b: 0.8667, a: 1}
+  - key: P_SoftGray
+    value: {r: 0.4078, g: 0.3843, b: 0.3608, a: 1}
 --- !u!114 &7254109836624019382
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -70,3 +106,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a44a1d9ea858d964dab8fe09e6929298, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatsManager
+--- !u!114 &3219712980584434281
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3779363395263461868}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2de78931e3780d843a17cd49f6a196fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundManager
