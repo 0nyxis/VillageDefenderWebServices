@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
@@ -29,6 +30,7 @@ public class GameScript : MonoBehaviour
     [SerializeField] private TMP_Text foodText;
 
     [SerializeField] private HttpScriptVillage httpVillage;
+    [SerializeField] private HttpScriptResource httpResource;
     private readonly Dictionary<Vector2Int, BuildingDto> serverBuildingsByTile = new Dictionary<Vector2Int, BuildingDto>();
 
     private GameObject[,] villageGrid;
@@ -72,11 +74,31 @@ public class GameScript : MonoBehaviour
         {
             StatsManager.Instance.LoadGameStats(httpVillage);
             PlaceBuildingsFromServer(StatsManager.Instance.GetBuildings());
+
+            // TODO resource load
+            if (httpResource != null)
+            {
+                Array allResources = Enum.GetValues(typeof(ResourcesType));
+
+                foreach (ResourcesType rsrc in allResources)
+                {
+                    int plrRsrc = httpResource.GetPlayerResource(StatsManager.Instance.CurrentPlayer.Id, rsrc);
+                    if (plrRsrc != -1)
+                    {
+                        resources[rsrc] = plrRsrc;
+                    }
+                    else
+                    {
+                        httpResource.AddPlayerResource(StatsManager.Instance.CurrentPlayer.Id, rsrc, 150);
+                        resources[rsrc] = 150;
+                    }
+                }
+            }
         }
 
-        resources[ResourcesType.Wood] = 150;
-        resources[ResourcesType.Stone] = 150;
-        resources[ResourcesType.Gold] = 150;
+        //resources[ResourcesType.Wood] = 150;
+        //resources[ResourcesType.Stone] = 150;
+        //resources[ResourcesType.Gold] = 150;
 
         CreateSelectionMarker();
         CreateBuildButtons();
@@ -256,7 +278,23 @@ public class GameScript : MonoBehaviour
         }
 
         // On paie puis on pose le building
-        if (cost != null) cost.TryPay(resources);
+        if (cost != null)
+        {
+            cost.TryPay(resources);
+
+            if (httpResource != null)
+            {
+                Array allResources = Enum.GetValues(typeof(ResourcesType));
+
+                foreach (ResourcesType rsrc in allResources)
+                {
+                    if (!httpResource.UpdatePlayerResource(StatsManager.Instance.CurrentPlayer.Id, rsrc, resources[rsrc]))
+                    {
+                        Debug.Log("Could not save player resources.");
+                    }
+                }
+            }
+        }
         PlaceBuildAt(_buildPrefab, _tile);
         RefreshResourcesUI();
         return true;

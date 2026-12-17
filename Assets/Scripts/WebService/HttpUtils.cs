@@ -114,7 +114,7 @@ namespace HttpClient
             {
                 string responseValue = string.Empty;
 
-                if (response.StatusCode != HttpStatusCode.OK)
+                if (response.StatusCode != HttpStatusCode.OK && response.StatusCode != HttpStatusCode.NoContent)
                 {
                     string message = string.Format("Request failed. Received http {0}", response.StatusCode);
                     throw new ApplicationException(message);
@@ -143,6 +143,8 @@ namespace HttpClient
                 this.Content = Newtonsoft.Json.JsonConvert.SerializeObject(jsonSerializableObject);
             }
             return SendRequest();
+            // error double parameters sent
+            // return SendRequest(parameters);
         }
     }
 }
