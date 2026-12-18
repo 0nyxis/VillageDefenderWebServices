@@ -321,7 +321,7 @@ public class GameScript : MonoBehaviour
         if (!_text) return;
 
         resources.TryGetValue(_type, out int amount);
-        _text.text = $"{_type} : {amount}";
+        _text.text = $" : {amount}";
     }
 
     // Pose visuellement le building sur la case (aucune requête ici)
