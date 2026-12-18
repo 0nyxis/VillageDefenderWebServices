@@ -98,11 +98,6 @@ public class GameScript : MonoBehaviour
             }
         }
 
-        //if()
-        //{
-        //    RandRessources();
-        //}
-
         CreateSelectionMarker();
         CreateBuildButtons();
         RefreshResourcesUI();
@@ -113,6 +108,11 @@ public class GameScript : MonoBehaviour
 
     void Update()
     {
+        if (hordeMng.IsWaveOver() && !hordeMng.hasEndWaveProcessed)
+        {
+            RandRessources();
+        }
+
         if (villageGrid == null) return;
 
         // Clic droit : on annule la sélection (case et building)
@@ -176,17 +176,20 @@ public class GameScript : MonoBehaviour
         }
     }
 
-    private void RandRessources()
+    public void RandRessources()
     {
-        int randWood = UnityEngine.Random.Range(5,20);
-        int randStone = UnityEngine.Random.Range(5,20);
-        int randGold = UnityEngine.Random.Range(5,20);
+        int randWood = UnityEngine.Random.Range(5, 20);
+        int randStone = UnityEngine.Random.Range(5, 20);
+        int randGold = UnityEngine.Random.Range(5, 20);
 
-        resources.Add(ResourcesType.Wood, randWood);
-        resources.Add(ResourcesType.Stone, randStone);
-        resources.Add(ResourcesType.Gold, randGold);
+        resources[ResourcesType.Wood] += randWood;
+        resources[ResourcesType.Stone] += randStone;
+        resources[ResourcesType.Gold] += randGold;
 
         UpdateRessources();
+        RefreshResourcesUI();
+
+        hordeMng.hasEndWaveProcessed = true;
     }
 
     #region Clicks

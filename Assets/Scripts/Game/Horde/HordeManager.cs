@@ -43,6 +43,8 @@ public class HordeManager : MonoBehaviour
             if (currentTimerWave <= 0)
             {
                 EndWave();
+                Debug.Log(hasEndWaveProcessed);
+
             }
             else
             {
