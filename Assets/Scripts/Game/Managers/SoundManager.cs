@@ -47,15 +47,6 @@ public class SoundManager : MonoBehaviour
     // Création automatique
     // ------------------------------------------------------------------
 
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-    private static void Bootstrap()
-    {
-        if (Instance != null) return;
-
-        GameObject go = new GameObject("[SoundManager]");
-        go.AddComponent<SoundManager>();
-    }
-
     private void Awake()
     {
         if (Instance != null && Instance != this)

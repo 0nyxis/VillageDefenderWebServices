@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 5398175846778517884}
   - component: {fileID: 6120458803371920517}
   - component: {fileID: 7254109836624019382}
-  - component: {fileID: 3219712980584434281}
   m_Layer: 0
   m_Name: Manager(s)
   m_TagString: Untagged
@@ -106,15 +105,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a44a1d9ea858d964dab8fe09e6929298, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatsManager
---- !u!114 &3219712980584434281
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3779363395263461868}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2de78931e3780d843a17cd49f6a196fb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SoundManager

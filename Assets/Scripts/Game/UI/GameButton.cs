@@ -8,6 +8,7 @@ public class GameButton : MonoBehaviour, IPointerClickHandler
         // On ne lance le jeu qu'une fois connecté (voir MenuScript)
         if (StatsManager.Instance == null || !StatsManager.Instance.IsLoggedIn)
         {
+            if (!StatsManager.Instance.IsLoggedIn) Debug.Log("aaaa");
             Debug.LogWarning("Connectez-vous avant de lancer le village.");
             return;
         }
