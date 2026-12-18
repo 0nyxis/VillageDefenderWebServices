@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 5667475350794147827}
   - component: {fileID: 3665543867705319094}
   - component: {fileID: 8513682484983422372}
-  - component: {fileID: 1187380829875194437}
   - component: {fileID: 2476088291975636796}
+  - component: {fileID: 5330332187869989929}
   m_Layer: 0
   m_Name: Ennemy
   m_TagString: Untagged
@@ -92,7 +92,24 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!135 &1187380829875194437
+--- !u!114 &2476088291975636796
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8255711836669721715}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30f6d115b3604cc4e82d8d7101b4caaa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Ennemy
+  lifePoint: 20
+  damage: 2
+  speed: 0.2
+  timerAttack: 5
+  gameScript: {fileID: 0}
+--- !u!135 &5330332187869989929
 SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -113,19 +130,3 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &2476088291975636796
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8255711836669721715}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 30f6d115b3604cc4e82d8d7101b4caaa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Ennemy
-  lifePoint: 20
-  damage: 2
-  speed: 0.5
-  timerAttack: 5

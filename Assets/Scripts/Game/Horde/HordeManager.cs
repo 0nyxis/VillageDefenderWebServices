@@ -3,14 +3,23 @@ using UnityEngine.InputSystem;
 
 public class HordeManager : MonoBehaviour
 {
+    [Header("Horde Info")]
     [SerializeField] int nbOfEnnemies = 1;
-    [SerializeField] Vector3 position;
+    [SerializeField] float waveDuration = 10.0f;
+
+    [Header("Links to other item")]
     [SerializeField] GameObject ennemies;
+    [SerializeField] GameObject btnStart;
+
+    Vector3 position;
+    public GameScript gameScript;
+
+    float currentTimerWave;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        StartWave();
+        //StartWave();
     }
 
     // Update is called once per frame
@@ -20,10 +29,29 @@ public class HordeManager : MonoBehaviour
         {
             StartWave();
         }
+
+        if (Keyboard.current.kKey.wasReleasedThisFrame)
+        {
+            EndWave();
+        }
+
+        if (!IsWaveOver())
+        {
+            if (currentTimerWave <= 0)
+            {
+                EndWave();
+            }
+            else
+            {
+                currentTimerWave -= Time.deltaTime;
+            }
+        }
     }
 
     public void StartWave()
     {
+        btnStart.SetActive(false);
+
         int randDir = Random.Range(1, 5);
 
         position = GetRandomPos(randDir);
@@ -33,8 +61,25 @@ public class HordeManager : MonoBehaviour
             pos.x = Mathf.Clamp(pos.x, 21, 61);
             pos.z = Mathf.Clamp(pos.z, 21, 61);
 
-            Instantiate(ennemies, pos, transform.rotation, transform);
+            GameObject enn = Instantiate(ennemies, pos, transform.rotation, transform);
+            enn.GetComponent<Ennemy>().gameScript = gameScript;
         }
+        currentTimerWave = waveDuration;
+    }
+
+    public void EndWave()
+    {
+        currentTimerWave = 0;
+        for (int child = 0; child < transform.childCount; child++)
+        {
+            Destroy(transform.GetChild(child).gameObject);
+        }
+        btnStart.SetActive(true);
+    }
+
+    public bool IsWaveOver()
+    {
+        return !(transform.childCount > 0);
     }
 
     Vector3 GetSmallOffset(int dir)
