@@ -14,12 +14,15 @@ public class HordeManager : MonoBehaviour
     Vector3 position;
     public GameScript gameScript;
 
+    public bool hasEndWaveProcessed;
+
     float currentTimerWave;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         //StartWave();
+        hasEndWaveProcessed = true;
     }
 
     // Update is called once per frame
@@ -75,6 +78,8 @@ public class HordeManager : MonoBehaviour
             Destroy(transform.GetChild(child).gameObject);
         }
         btnStart.SetActive(true);
+
+        hasEndWaveProcessed = false;
     }
 
     public bool IsWaveOver()
