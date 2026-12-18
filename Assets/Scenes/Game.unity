@@ -1823,7 +1823,8 @@ MonoBehaviour:
   waveDuration: 10
   ennemies: {fileID: 8255711836669721715, guid: 60e3c6515d02c284f852b4d884e6caaf, type: 3}
   btnStart: {fileID: 1258771627}
-  gameScript: {fileID: 0}
+  gameScript: {fileID: 1682566070}
+  hasEndWaveProcessed: 0
 --- !u!4 &273656299
 Transform:
   m_ObjectHideFlags: 0
@@ -10221,6 +10222,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1674273216}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1682566070 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3382962252428531049, guid: 7d34b1acb7a8c754580963e8b08a9966, type: 3}
+  m_PrefabInstance: {fileID: 2414451008186945896}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ece5570624e3bc478e74fc9aed9ec08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameScript
 --- !u!1 &1691495714
 GameObject:
   m_ObjectHideFlags: 0
@@ -10258,63 +10270,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!1001 &1707476072
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 3779363395263461868, guid: 761ac5643a8ceee48908634a8d9f3bd1, type: 3}
-      propertyPath: m_Name
-      value: Manager(s)
-      objectReference: {fileID: 0}
-    - target: {fileID: 3863970376900711088, guid: 761ac5643a8ceee48908634a8d9f3bd1, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 1.65336
-      objectReference: {fileID: 0}
-    - target: {fileID: 3863970376900711088, guid: 761ac5643a8ceee48908634a8d9f3bd1, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3863970376900711088, guid: 761ac5643a8ceee48908634a8d9f3bd1, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 2.37561
-      objectReference: {fileID: 0}
-    - target: {fileID: 3863970376900711088, guid: 761ac5643a8ceee48908634a8d9f3bd1, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3863970376900711088, guid: 761ac5643a8ceee48908634a8d9f3bd1, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3863970376900711088, guid: 761ac5643a8ceee48908634a8d9f3bd1, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3863970376900711088, guid: 761ac5643a8ceee48908634a8d9f3bd1, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3863970376900711088, guid: 761ac5643a8ceee48908634a8d9f3bd1, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3863970376900711088, guid: 761ac5643a8ceee48908634a8d9f3bd1, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3863970376900711088, guid: 761ac5643a8ceee48908634a8d9f3bd1, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 761ac5643a8ceee48908634a8d9f3bd1, type: 3}
 --- !u!1 &1766813569
 GameObject:
   m_ObjectHideFlags: 0
@@ -12646,7 +12601,7 @@ GameObject:
   - component: {fileID: 2103724333}
   m_Layer: 5
   m_Name: Village
-  m_TagString: EditorOnly
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -13174,9 +13129,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 273656298}
     - target: {fileID: 3382962252428531049, guid: 7d34b1acb7a8c754580963e8b08a9966, type: 3}
+      propertyPath: uiCanvas
+      value: 
+      objectReference: {fileID: 349213238}
+    - target: {fileID: 3382962252428531049, guid: 7d34b1acb7a8c754580963e8b08a9966, type: 3}
       propertyPath: woodText
       value: 
       objectReference: {fileID: 1795314864}
+    - target: {fileID: 3382962252428531049, guid: 7d34b1acb7a8c754580963e8b08a9966, type: 3}
+      propertyPath: debugText
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 3382962252428531049, guid: 7d34b1acb7a8c754580963e8b08a9966, type: 3}
       propertyPath: rtVillage
       value: 
@@ -13220,9 +13183,8 @@ SceneRoots:
   m_Roots:
   - {fileID: 819681729}
   - {fileID: 562101690}
-  - {fileID: 2094705767}
-  - {fileID: 1707476072}
   - {fileID: 2414451008186945896}
+  - {fileID: 2094705767}
   - {fileID: 349213239}
   - {fileID: 942791459}
   - {fileID: 336004557}

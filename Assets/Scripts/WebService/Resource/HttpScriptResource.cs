@@ -1,5 +1,4 @@
 using HttpClient;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class HttpScriptResource : MonoBehaviour

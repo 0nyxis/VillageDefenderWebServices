@@ -3,7 +3,6 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-[RequireComponent(typeof(ColorManager), typeof(StatsManager))]
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;

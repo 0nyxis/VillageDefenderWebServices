@@ -44,3 +44,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ece5570624e3bc478e74fc9aed9ec08, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameScript
+  camera: {fileID: 0}
+  rtVillage: {fileID: 0}
+  rtVillageOutside: {fileID: 0}
+  buildButtonPrefab: {fileID: 0}
+  buildButtonsContainer: {fileID: 0}
+  woodText: {fileID: 0}
+  stoneText: {fileID: 0}
+  goldText: {fileID: 0}
+  foodText: {fileID: 0}
+  debugText: {fileID: 0}
+  httpVillage: {fileID: 0}
+  httpBuilding: {fileID: 0}
+  httpResource: {fileID: 0}
+  hordeMng: {fileID: 0}
+  builds:
+  - {fileID: 8299387972131446815, guid: 575a985005536354da4575c27ebc52aa, type: 3}
+  - {fileID: 8299387972131446815, guid: 35ca9fbef26e7794eacb3d7c06b46a3a, type: 3}
+  - {fileID: 1063906730423969730, guid: bb785dbb28e208fa0d3c92edf77908c7, type: 3}
+  - {fileID: 2012203400620535393, guid: 1a3b5383a47d121783d6d3c879bf9eea, type: 3}
+  - {fileID: 3516100423107557747, guid: 74ef0d134a9fdaa553a8bff61a5b0785, type: 3}
+  - {fileID: 7713946479285223056, guid: 52815e34f9e24ea29116ea7c7c155764, type: 3}
+  uiCanvas: {fileID: 0}
+  cube: {fileID: 2185715025904505547, guid: b3829858635c2114c8015fc5cc29949d, type: 3}

@@ -39,7 +39,11 @@ public class GameScript : MonoBehaviour
     private float cameraOrthoSize = 0f;
     private Vector3 cameraOffset = Vector3.zero;
     private Vector3 villageOffset = Vector3.zero;
-    private List<GameObject> builds;
+
+
+    // TODO MAYBE REMOVE
+    //private List<GameObject> builds;
+    [SerializeField] private List<GameObject> builds;
     private readonly Dictionary<ResourcesType, int> resources = new Dictionary<ResourcesType, int>();
 
     // Case sélectionnée dans le village
@@ -51,24 +55,23 @@ public class GameScript : MonoBehaviour
     private BuildButton selectedButton;
     private readonly List<BuildButton> buildButtons = new List<BuildButton>();
 
-    private Canvas uiCanvas;
+    [SerializeField] private Canvas uiCanvas;
     private readonly List<RaycastResult> uiRaycastResults = new List<RaycastResult>();
+
+    [SerializeField] private GameObject cube;
 
     private void Awake()
     {
-        villageOffset = ((Vector3.right + Vector3.forward) * VillageSize);
-        cameraOrthoSize = camera.orthographicSize;
-        camera.transform.position = (Vector3.up * 5f) + villageOffset;
-
-        uiCanvas = rtVillage.GetComponentInParent<Canvas>();
-
-        if (hordeMng)
-            hordeMng.gameScript = this;
+        // No Alan
     }
 
     // (dans Start et non Awake : ColorManager.Instance est garanti d'exister ici)
     void Start()
     {
+        villageOffset = ((Vector3.right + Vector3.forward) * VillageSize);
+        cameraOrthoSize = camera.orthographicSize;
+        camera.transform.position = (Vector3.up * 5f) + villageOffset;
+
         LoadBuilds();
         BuildVillage(VillageSize);
 
@@ -534,7 +537,7 @@ public class GameScript : MonoBehaviour
 
     void BuildVillage(float _villageSize)
     {
-        GameObject ground = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        GameObject ground = Instantiate(cube);
         ground.transform.localScale = new Vector3(villageOffset.x, 0.1f, villageOffset.z);
         ground.transform.position = villageOffset;
         ground.transform.GetComponent<Renderer>().material.color = ColorManager.Instance.GetColor("P_DarkBrown");
@@ -640,7 +643,8 @@ public class GameScript : MonoBehaviour
 
     private void LoadBuilds()
     {
-        builds = new List<GameObject>(Resources.LoadAll<GameObject>("Builds"));
+        //TODO MAYBE REMOVE
+        //builds = new List<GameObject>(Resources.LoadAll<GameObject>("Builds"));
     }
 
     #endregion
