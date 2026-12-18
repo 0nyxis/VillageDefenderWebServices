@@ -24,6 +24,7 @@ public class MenuScript : MonoBehaviour
     [SerializeField] HttpScriptPlayer httpPlayer;
     [SerializeField] bool skipLogin = false;
     [SerializeField] private HttpScriptVillage httpVillage;
+    [SerializeField] private HttpScriptBuilding httpBuilding;
 
 
     // [HTTP] Référence vers le script de requêtes joueur (WebService/Player/HttpScriptPlayer.cs).
@@ -146,9 +147,9 @@ public class MenuScript : MonoBehaviour
         // [HTTP] Optionnel : HttpScriptPlayer.GetPlayer(username) pour récupérer l'Id du joueur
         // si la réponse du LogIn ne le contient pas (GetPlayer a aussi le test "result != null" inversé).
         
-        if (httpVillage != null)
+        if (httpVillage != null && httpBuilding != null)
         {
-            StatsManager.Instance.LoadGameStats(httpVillage);
+            StatsManager.Instance.LoadGameStats(httpBuilding,httpVillage);
         }
 
         Debug.Log($"[LOGIN] Player Id = {_player.Id}, Username = {_player.Username}");

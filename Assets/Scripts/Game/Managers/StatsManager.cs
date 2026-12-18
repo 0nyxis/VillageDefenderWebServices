@@ -55,18 +55,18 @@ public class StatsManager : MonoBehaviour
         // ===================================================================================
     }
 
-    public void LoadGameStats(HttpScriptVillage httpVillage)
+    public void LoadGameStats(HttpScriptBuilding httpbuilding, HttpScriptVillage httpVillage)
     {
         if (villageStats != null) villageStats.Empty();
         if (buildingStats != null) buildingStats.Clear();
 
-        if (CurrentPlayer == null || httpVillage == null) return;
+        if (CurrentPlayer == null || httpbuilding == null || httpVillage == null) return;
 
         villageStats = httpVillage.GetVillageByPlayerId(CurrentPlayer.Id);
 
         if (villageStats != null)
         {
-            buildingStats = httpVillage.GetBuildingsByVillageId(villageStats.Id);
+            buildingStats = httpbuilding.GetBuildingsByVillageId(villageStats.Id);
         }
         Debug.Log($"[STATS] Village chargé = {(villageStats != null ? villageStats.Id.ToString() : "NULL")}, Bâtiments = {(buildingStats != null ? buildingStats.Count : 0)}");
     }
