@@ -12891,15 +12891,15 @@ PrefabInstance:
     - target: {fileID: 3382962252428531049, guid: 7d34b1acb7a8c754580963e8b08a9966, type: 3}
       propertyPath: foodText
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 88565874}
     - target: {fileID: 3382962252428531049, guid: 7d34b1acb7a8c754580963e8b08a9966, type: 3}
       propertyPath: goldText
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 676176778}
     - target: {fileID: 3382962252428531049, guid: 7d34b1acb7a8c754580963e8b08a9966, type: 3}
       propertyPath: woodText
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1795314864}
     - target: {fileID: 3382962252428531049, guid: 7d34b1acb7a8c754580963e8b08a9966, type: 3}
       propertyPath: rtVillage
       value: 
@@ -12907,7 +12907,7 @@ PrefabInstance:
     - target: {fileID: 3382962252428531049, guid: 7d34b1acb7a8c754580963e8b08a9966, type: 3}
       propertyPath: stoneText
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 2001980972}
     - target: {fileID: 3382962252428531049, guid: 7d34b1acb7a8c754580963e8b08a9966, type: 3}
       propertyPath: httpVillage
       value: 
