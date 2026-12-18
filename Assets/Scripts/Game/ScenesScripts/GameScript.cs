@@ -31,6 +31,7 @@ public class GameScript : MonoBehaviour
     [SerializeField] private HttpScriptVillage httpVillage;
     [SerializeField] private HttpScriptBuilding httpBuilding;
     [SerializeField] private HttpScriptResource httpResource;
+    [SerializeField] private HordeManager hordeMng;
     private readonly Dictionary<Vector2Int, BuildingDto> serverBuildingsByTile = new Dictionary<Vector2Int, BuildingDto>();
 
     private GameObject[,] villageGrid;
@@ -61,6 +62,9 @@ public class GameScript : MonoBehaviour
         camera.transform.position = (Vector3.up * 5f) + villageOffset;
 
         uiCanvas = rtVillage.GetComponentInParent<Canvas>();
+
+        if (hordeMng)
+            hordeMng.gameScript = this;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -489,7 +493,7 @@ public class GameScript : MonoBehaviour
                 if (go == null || !go.TryGetComponent(out Build build))
                     continue;
 
-                Vector2Int pos = new Vector2Int(x, z);
+                Vector2Int pos = Vector2Int.RoundToInt(new Vector2(go.transform.position.x, go.transform.position.z));
                 int dist = (pos - from).sqrMagnitude;
 
                 // "<" strict : à égalité de distance, on garde le premier trouvé
