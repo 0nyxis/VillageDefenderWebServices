@@ -29,6 +29,7 @@ public class GameScript : MonoBehaviour
     [SerializeField] private TMP_Text foodText;
 
     [SerializeField] private HttpScriptVillage httpVillage;
+    [SerializeField] private HttpScriptBuilding httpBuilding;
     [SerializeField] private HttpScriptResource httpResource;
     private readonly Dictionary<Vector2Int, BuildingDto> serverBuildingsByTile = new Dictionary<Vector2Int, BuildingDto>();
 
@@ -69,9 +70,9 @@ public class GameScript : MonoBehaviour
         LoadBuilds();
         BuildVillage(VillageSize);
 
-        if (StatsManager.Instance != null && httpVillage != null)
+        if (StatsManager.Instance != null && httpBuilding != null && httpVillage != null)
         {
-            StatsManager.Instance.LoadGameStats(httpVillage);
+            StatsManager.Instance.LoadGameStats(httpBuilding, httpVillage);
             PlaceBuildingsFromServer(StatsManager.Instance.GetBuildings());
 
             // TODO resource load
@@ -148,9 +149,9 @@ public class GameScript : MonoBehaviour
                     int newHp = Mathf.Max(0, buildComp.lifePoint);
 
                     dto.hp = newHp;
-                    if (httpVillage != null)
+                    if (httpBuilding != null)
                     {
-                        httpVillage.UpdateBuildingHp(dto, newHp);
+                        httpBuilding.UpdateBuildingHp(dto, newHp);
                     }
                 }
 
@@ -260,11 +261,11 @@ public class GameScript : MonoBehaviour
         BatType type = GetBatType(_buildPrefab.name);
         int initialHp = _buildPrefab.GetComponent<Build>() != null ? _buildPrefab.GetComponent<Build>().lifePoint : 100;
 
-        if (httpVillage != null && StatsManager.Instance != null && type != BatType.None)
+        if (httpBuilding != null && httpVillage != null && StatsManager.Instance != null && type != BatType.None)
         {
-            httpVillage.PostBuilding(StatsManager.Instance.CurrentVillageId, type, initialHp, _tile.x, _tile.y);
+            httpBuilding.PostBuilding(StatsManager.Instance.CurrentVillageId, type, initialHp, _tile.x, _tile.y);
 
-            StatsManager.Instance.LoadGameStats(httpVillage);
+            StatsManager.Instance.LoadGameStats(httpBuilding, httpVillage);
             BuildingDto createdDto = StatsManager.Instance.GetBuildings().Find(b => b.positionX == _tile.x && b.positionY == _tile.y);
             if (createdDto != null)
             {

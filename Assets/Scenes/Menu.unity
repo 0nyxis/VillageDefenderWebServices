@@ -1281,7 +1281,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 101.5
+  m_fontSize: 170.5
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1676,7 +1676,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 43.2
+  m_fontSize: 48
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -2303,7 +2303,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 61.35
+  m_fontSize: 100
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -2513,7 +2513,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 61.35
+  m_fontSize: 100
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -3390,6 +3390,7 @@ GameObject:
   - component: {fileID: 1588113165}
   - component: {fileID: 1588113164}
   - component: {fileID: 1588113166}
+  - component: {fileID: 1588113167}
   m_Layer: 0
   m_Name: WebServices
   m_TagString: Untagged
@@ -3436,6 +3437,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b8cb9913a1507445a1e4aa7cf13bc5e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HttpScriptVillage
+--- !u!114 &1588113167
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1588113163}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82da6a59a6244e1458b4f696068efaee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HttpScriptBuilding
 --- !u!114 &1616256272
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4180,6 +4193,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2051000051}
     - target: {fileID: 6372387284524305829, guid: 09b2ce04cc9c00647b1d22163f89402e, type: 3}
+      propertyPath: httpBuilding
+      value: 
+      objectReference: {fileID: 1588113167}
+    - target: {fileID: 6372387284524305829, guid: 09b2ce04cc9c00647b1d22163f89402e, type: 3}
       propertyPath: mainMenuPanel
       value: 
       objectReference: {fileID: 425509110}
@@ -4423,7 +4440,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 61.35
+  m_fontSize: 100
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1

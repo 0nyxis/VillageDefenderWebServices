@@ -2008,6 +2008,7 @@ GameObject:
   - component: {fileID: 306390760}
   - component: {fileID: 306390759}
   - component: {fileID: 306390761}
+  - component: {fileID: 306390762}
   m_Layer: 0
   m_Name: WebService
   m_TagString: Untagged
@@ -2054,6 +2055,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab2a302011df6034a9054735a5b6147a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HttpScriptResource
+--- !u!114 &306390762
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 306390758}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82da6a59a6244e1458b4f696068efaee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HttpScriptBuilding
 --- !u!1 &327658890
 GameObject:
   m_ObjectHideFlags: 0
@@ -12899,6 +12912,10 @@ PrefabInstance:
       propertyPath: httpVillage
       value: 
       objectReference: {fileID: 306390759}
+    - target: {fileID: 3382962252428531049, guid: 7d34b1acb7a8c754580963e8b08a9966, type: 3}
+      propertyPath: httpBuilding
+      value: 
+      objectReference: {fileID: 306390762}
     - target: {fileID: 3382962252428531049, guid: 7d34b1acb7a8c754580963e8b08a9966, type: 3}
       propertyPath: httpResource
       value: 
