@@ -285,7 +285,7 @@ public class GameScript : MonoBehaviour
 
                 foreach (ResourcesType rsrc in allResources)
                 {
-                    if (!httpResource.UpdatePlayerResource(StatsManager.Instance.CurrentPlayer.Id, rsrc, resources[rsrc]))
+                    if (httpResource.UpdatePlayerResource(StatsManager.Instance.CurrentPlayer.Id, rsrc, resources[rsrc]) != 1)
                     {
                         Debug.Log("Could not save player resources.");
                     }

@@ -43,13 +43,13 @@ public class HttpScriptResource : MonoBehaviour
         }
     }
 
-    public bool AddPlayerResource(uint userId, ResourcesType type, int _quantity)
+    public int AddPlayerResource(uint userId, ResourcesType type, int _quantity)
     {
         string resourceName = GetResourceNameByType(type);
         //If doesn't work try POST, 
         uint rsrcId = uint.Parse(restClient.SendToWebService("GetResourceId", HttpClient.HttpVerb.POST, resourceName));
 
-        bool result = false;
+        int result = -2;
 
         //TODO later check what rsrcId returns if the resource doesn't exist, maybe 0 or null
         if (userId != 0u && rsrcId != 0u)
@@ -61,7 +61,7 @@ public class HttpScriptResource : MonoBehaviour
                 quantity = _quantity
             };
 
-            result = bool.Parse(restClient.SendToWebService("PostPlayerResource", HttpClient.HttpVerb.POST, plrResource));
+            result = int.Parse(restClient.SendToWebService("PostPlayerResource", HttpClient.HttpVerb.POST, plrResource));
         }
 
         return result;
@@ -95,11 +95,13 @@ public class HttpScriptResource : MonoBehaviour
         return -1;
     }
 
-    public bool UpdatePlayerResource(uint userId, ResourcesType type, int _quantity)
+    public int UpdatePlayerResource(uint userId, ResourcesType type, int _quantity)
     {
         string resourceName = GetResourceNameByType(type);
         //If doesn't work try POST, 
         uint rsrcId = uint.Parse(restClient.SendToWebService("GetResourceId", HttpClient.HttpVerb.POST, resourceName));
+
+        int result = -2;
 
         //TODO later check what rsrcId returns if the resource doesn't exist, maybe 0 or null
         if (userId != 0u && rsrcId != 0u)
@@ -111,19 +113,19 @@ public class HttpScriptResource : MonoBehaviour
                 quantity = _quantity
             };
 
-            bool result = int.Parse(restClient.SendToWebService("PutPlayerResource", HttpClient.HttpVerb.PUT, plrResource)) == 1;
-
-            return result;
+            result = int.Parse(restClient.SendToWebService("PutPlayerResource", HttpClient.HttpVerb.PUT, plrResource));
         }
 
-        return false;
+        return result;
     }
 
-    public bool DeletePlayerResource(uint userId, ResourcesType type)
+    public int DeletePlayerResource(uint userId, ResourcesType type)
     {
         string resourceName = GetResourceNameByType(type);
         //If doesn't work try POST, 
         uint rsrcId = uint.Parse(restClient.SendToWebService("GetResourceId", HttpClient.HttpVerb.POST, resourceName));
+
+        int result = -2;
 
         //TODO later check what rsrcId returns if the resource doesn't exist, maybe 0 or null
         if (userId != 0u && rsrcId != 0u)
@@ -134,11 +136,9 @@ public class HttpScriptResource : MonoBehaviour
                 resourceId = rsrcId
             };
 
-            bool result = int.Parse(restClient.SendToWebService("DeletePlayerResource", HttpClient.HttpVerb.PUT, plrResource)) == 1;
-
-            return result;
+            result = int.Parse(restClient.SendToWebService("DeletePlayerResource", HttpClient.HttpVerb.PUT, plrResource));
         }
 
-        return false;
+        return result;
     }
 }
