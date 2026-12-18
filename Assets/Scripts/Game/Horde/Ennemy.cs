@@ -9,6 +9,8 @@ public class Ennemy : MonoBehaviour
     [SerializeField] private float timerAttack;
     float currentTimerAttack;
 
+    public GameScript gameScript;
+
     Build goal;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -24,12 +26,14 @@ public class Ennemy : MonoBehaviour
         if(goal == null)
         {
             // Look for nearest build
+            if (gameScript)
+                goal = gameScript.GetClosestBuild(Vector2Int.RoundToInt(new Vector2(transform.position.x, transform.position.z)));
         }
         else
         {
             // First, we check if we're close to it
             if (Mathf.Abs(goal.transform.position.x - transform.position.x) <= 1 &&
-                Mathf.Abs(goal.transform.position.y - transform.position.y) <= 1)
+                Mathf.Abs(goal.transform.position.z - transform.position.z) <= 1)
             {
                 // Then, it's the attack logic
                 if (currentTimerAttack <= 0)
@@ -49,9 +53,9 @@ public class Ennemy : MonoBehaviour
                     transform.position = new Vector3(transform.position.x + speed, transform.position.y, transform.position.z);
                 else if(goal.transform.position.x - transform.position.x < -1) 
                     transform.position = new Vector3(transform.position.x - speed, transform.position.y, transform.position.z);
-                else if(goal.transform.position.y - transform.position.y >  1) 
+                else if(goal.transform.position.z - transform.position.z >  1) 
                     transform.position = new Vector3(transform.position.x, transform.position.y, transform.position.z + speed);
-                else if(goal.transform.position.y - transform.position.y < -1) 
+                else if(goal.transform.position.z - transform.position.z < -1) 
                     transform.position = new Vector3(transform.position.x, transform.position.y, transform.position.z - speed);
 
             }

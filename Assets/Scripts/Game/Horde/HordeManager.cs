@@ -7,6 +7,8 @@ public class HordeManager : MonoBehaviour
     [SerializeField] Vector3 position;
     [SerializeField] GameObject ennemies;
 
+    public GameScript gameScript;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -33,7 +35,8 @@ public class HordeManager : MonoBehaviour
             pos.x = Mathf.Clamp(pos.x, 21, 61);
             pos.z = Mathf.Clamp(pos.z, 21, 61);
 
-            Instantiate(ennemies, pos, transform.rotation, transform);
+            GameObject enn = Instantiate(ennemies, pos, transform.rotation, transform);
+            enn.GetComponent<Ennemy>().gameScript = gameScript;
         }
     }
 
