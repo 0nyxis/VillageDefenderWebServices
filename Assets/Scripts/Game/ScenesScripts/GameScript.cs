@@ -7,7 +7,6 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-
 public class GameScript : MonoBehaviour
 {
     private const float VillageSize = 41f;
@@ -63,7 +62,6 @@ public class GameScript : MonoBehaviour
         uiCanvas = rtVillage.GetComponentInParent<Canvas>();
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     // (dans Start et non Awake : ColorManager.Instance est garanti d'exister ici)
     void Start()
     {
@@ -96,6 +94,11 @@ public class GameScript : MonoBehaviour
             }
         }
 
+        //if()
+        //{
+        //    RandRessources();
+        //}
+
         CreateSelectionMarker();
         CreateBuildButtons();
         RefreshResourcesUI();
@@ -104,7 +107,6 @@ public class GameScript : MonoBehaviour
 
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (villageGrid == null) return;
@@ -168,6 +170,19 @@ public class GameScript : MonoBehaviour
                 }
             }
         }
+    }
+
+    private void RandRessources()
+    {
+        int randWood = UnityEngine.Random.Range(5,20);
+        int randStone = UnityEngine.Random.Range(5,20);
+        int randGold = UnityEngine.Random.Range(5,20);
+
+        resources.Add(ResourcesType.Wood, randWood);
+        resources.Add(ResourcesType.Stone, randStone);
+        resources.Add(ResourcesType.Gold, randGold);
+
+        UpdateRessources();
     }
 
     #region Clicks
@@ -278,22 +293,27 @@ public class GameScript : MonoBehaviour
         {
             cost.TryPay(resources);
 
-            if (httpResource != null)
-            {
-                Array allResources = Enum.GetValues(typeof(ResourcesType));
-
-                foreach (ResourcesType rsrc in allResources)
-                {
-                    if (httpResource.UpdatePlayerResource(StatsManager.Instance.CurrentPlayer.Id, rsrc, resources[rsrc]) != 1)
-                    {
-                        Debug.Log("Could not save player resources.");
-                    }
-                }
-            }
+            UpdateRessources();
         }
         PlaceBuildAt(_buildPrefab, _tile);
         RefreshResourcesUI();
         return true;
+    }
+
+    private void UpdateRessources()
+    {
+        if (httpResource != null)
+        {
+            Array allResources = Enum.GetValues(typeof(ResourcesType));
+
+            foreach (ResourcesType rsrc in allResources)
+            {
+                if (httpResource.UpdatePlayerResource(StatsManager.Instance.CurrentPlayer.Id, rsrc, resources[rsrc]) != 1)
+                {
+                    Debug.Log("Could not save player resources.");
+                }
+            }
+        }
     }
 
     // Met à jour l'UI liée aux ressources : textes Wood/Stone/Gold/Food
