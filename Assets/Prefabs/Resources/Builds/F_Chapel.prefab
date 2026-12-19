@@ -459,7 +459,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23281f81ebd120145869f78ac70f1bb1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Build
-  lifePoint: 100
+  lifePoint: 35
 --- !u!114 &-308920697983536694
 MonoBehaviour:
   m_ObjectHideFlags: 0

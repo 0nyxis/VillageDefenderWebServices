@@ -118,6 +118,46 @@ public class GameScript : MonoBehaviour
 
         if (villageGrid == null) return;
 
+        for (int x = 0; x < villageGrid.GetLength(0); x++)
+        {
+            for (int z = 0; z < villageGrid.GetLength(1); z++)
+            {
+                Build buildComp = villageGrid[x, z].GetComponent<Build>();
+                if (buildComp == null) continue;
+
+                Vector2Int tiles = new Vector2Int(x, z);
+
+                if (buildComp.lifePoint <= 0 && occupiedGrid[x, z])
+                {
+                    if (serverBuildingsByTile.TryGetValue(tiles, out BuildingDto deadDto))
+                    {
+                        if (httpBuilding != null)
+                        {
+                            httpBuilding.DeleteBuilding((int)deadDto.Id);
+                        }
+                        serverBuildingsByTile.Remove(tiles);
+                    }
+
+                    GameObject temp = villageGrid[x, z];
+                    GameObject emptyPrefab = builds.Find(b => b.name == EmptyBuildName);
+                    GameObject temptemp = Instantiate(emptyPrefab, GetTilePosition(x, z), Quaternion.identity, transform);
+                    temptemp.name = $"A_Empty_{x}_{z}";
+                    villageGrid[x, z] = temptemp;
+                    occupiedGrid[x, z] = false;
+                    Destroy(temp);
+                }
+                else if (serverBuildingsByTile.TryGetValue(tiles, out BuildingDto aliveDto) && aliveDto.hp != buildComp.lifePoint)
+                {
+                    int newHp = Mathf.Max(0, buildComp.lifePoint);
+                    aliveDto.hp = newHp;
+                    if (httpBuilding != null)
+                    {
+                        httpBuilding.UpdateBuildingHp(aliveDto, newHp);
+                    }
+                }
+            }
+        }
+
         // Clic droit : on annule la sélection (case et building)
         if (Mouse.current != null && Mouse.current.rightButton.wasReleasedThisFrame)
         {
@@ -145,38 +185,7 @@ public class GameScript : MonoBehaviour
             DeselectTile();
         }
 
-        for (int x = 0; x < villageGrid.GetLength(0); x++)
-        {
-            for (int z = 0; z < villageGrid.GetLength(1); z++)
-            {
-                Build buildComp = villageGrid[x, z].GetComponent<Build>();
-                if (buildComp == null) continue;
-
-                Vector2Int tiles = new Vector2Int(x, z);
-                if (serverBuildingsByTile.TryGetValue(tiles, out BuildingDto dto) && dto.hp != buildComp.lifePoint)
-                {
-                    int newHp = Mathf.Max(0, buildComp.lifePoint);
-
-                    dto.hp = newHp;
-                    if (httpBuilding != null)
-                    {
-                        httpBuilding.UpdateBuildingHp(dto, newHp);
-                    }
-                }
-
-                if (buildComp.lifePoint <= 0 && occupiedGrid[x, z])
-                {
-                    GameObject temp = villageGrid[x, z];
-                    GameObject emptyPrefab = builds.Find(b => b.name == EmptyBuildName);
-                    GameObject temptemp = Instantiate(emptyPrefab, GetTilePosition(x, z), Quaternion.identity, transform);
-                    temptemp.name = $"A_Empty_{x}_{z}";
-                    villageGrid[x, z] = temptemp;
-                    occupiedGrid[x, z] = false;
-                    serverBuildingsByTile.Remove(tiles);
-                    Destroy(temp);
-                }
-            }
-        }
+        
     }
 
     public void RandRessources()
@@ -429,6 +438,12 @@ public class GameScript : MonoBehaviour
             }
 
             PlaceBuildAt(prefab, tile);
+
+            Build placedBuild = villageGrid[tile.x, tile.y].GetComponent<Build>();
+            if (placedBuild != null)
+            {
+                placedBuild.lifePoint = dto.hp;
+            }
             serverBuildingsByTile[tile] = dto;
         }
     }

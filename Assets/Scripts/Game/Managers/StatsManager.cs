@@ -42,19 +42,6 @@ public class StatsManager : MonoBehaviour
         if (buildingStats != null) buildingStats.Clear();
     }
 
-    public void LoadLeaderboardStats()
-    {
-        // ===================================================================================
-        // [HTTP] TROU — Classement
-        // -----------------------------------------------------------------------------------
-        // Aucune requête de leaderboard n'existe dans WebService pour l'instant.
-        // (HttpScriptPlayer contient seulement des restes commentés d'un ancien "TestScores".)
-        // Quand elle existera, par exemple :
-        //   string json = HttpScriptPlayer.restClient.SendToWebService("GetLeaderboard", HttpClient.HttpVerb.GET);
-        //   leaderboard = Newtonsoft.Json.JsonConvert.DeserializeObject<List<...>>(json);
-        // ===================================================================================
-    }
-
     public void LoadGameStats(HttpScriptBuilding httpbuilding, HttpScriptVillage httpVillage)
     {
         if (villageStats != null) villageStats.Empty();
@@ -74,12 +61,6 @@ public class StatsManager : MonoBehaviour
     public List<BuildingDto> GetBuildings()
     {
         return buildingStats ?? new List<BuildingDto>();
-
-        //if (buildingStats != null && buildingStats.Count > 0)
-        //{
-        //    return buildingStats;
-        //}
-        //return FakeVillage();
     }
 
     private List<BuildingDto> FakeVillage()

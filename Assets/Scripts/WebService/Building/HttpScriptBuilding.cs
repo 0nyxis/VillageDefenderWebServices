@@ -48,7 +48,15 @@ public class HttpScriptBuilding : MonoBehaviour
     public void UpdateBuildingHp(BuildingDto building, int newHp)
     {
         building.hp = newHp;
-        Debug.Log($"[HTTP] PutBuilding envoyé : Id={building.Id}, NewHP={newHp}");
-        restClient.SendToWebService("PutBuilding", HttpVerb.PUT, building);
+        string response = restClient.SendToWebService("PutBuilding", HttpVerb.PUT, building);
+        Debug.Log($"[HTTP] PutBuilding envoyé : Id={building.Id}, NewHP={newHp} | Réponse : {response}");
     }
+
+
+    public void DeleteBuilding(int buildingId)
+    {
+        Debug.Log($"[HTTP] DeleteBuildingWithId envoyé : Id={buildingId}");
+        restClient.SendToWebService("DeleteBuildingWithId", HttpVerb.DELETE, null, "/" + buildingId);
+    }
+
 }

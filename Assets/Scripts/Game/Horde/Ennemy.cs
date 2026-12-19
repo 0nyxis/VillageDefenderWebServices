@@ -13,13 +13,7 @@ public class Ennemy : MonoBehaviour
 
     Build goal;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
 
-    // Update is called once per frame
     void Update()
     {
         // The building in "goal" was destroyed, or it's the beginning of game

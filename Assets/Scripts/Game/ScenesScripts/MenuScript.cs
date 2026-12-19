@@ -25,12 +25,6 @@ public class MenuScript : MonoBehaviour
     [SerializeField] private HttpScriptBuilding httpBuilding;
 
 
-    // [HTTP] Référence vers le script de requêtes joueur (WebService/Player/HttpScriptPlayer.cs).
-    // Il faut le poser sur un GameObject de la scène (ou sur Manager(s)) : c'est son Start()
-    // qui appelle RestClient.Init() (lecture de "Rest.config") et crée HttpScriptPlayer.restClient.
-    // Puis décommenter :
-    // [SerializeField] private HttpScriptPlayer httpPlayer;
-
     void Start()
     {
         if (loginButton) loginButton.onClick.AddListener(OnLoginClicked);
@@ -48,28 +42,6 @@ public class MenuScript : MonoBehaviour
     private void OnLoginClicked()
     {
         if (!TryReadCredentials(out string username, out string password)) return;
-
-        // ===================================================================================
-        // [HTTP] TROU — LogIn
-        // -----------------------------------------------------------------------------------
-        // Fonction WebService : HttpScriptPlayer.Login()
-        //   -> POST "Login" avec un Player { Username, Password } et désérialise la réponse en Player.
-        //
-        // État actuel de Login() (à corriger côté WebService, PAS ici) :
-        //   - elle ne prend aucun paramètre : elle lit username/password dans une liste vide
-        //     ("sendButton.GetSendInfo()" en TODO) -> strings[0] plante (ArgumentOutOfRange) ;
-        //   - elle ne renvoie rien (void) : impossible de savoir si le LogIn a réussi ;
-        //   - le test est inversé : "if (result != null)" log la réponse, et le "else"
-        //     désérialise un résultat null.
-        // Signature idéale à demander : public Player Login(string username, string password)
-        //
-        // À brancher ensuite :
-        //   Player player = httpPlayer.Login(username, password);
-        //   if (player == null) { SetStatus("Pseudo ou mot de passe incorrect.", true); return; }
-        //   OnLoggedIn(player);
-        //
-        // En attendant : connexion locale sans serveur, pour pouvoir tester le jeu.
-        // ===================================================================================
 
         if (skipLogin)
         {
@@ -96,22 +68,6 @@ public class MenuScript : MonoBehaviour
     private void OnCreateAccountClicked()
     {
         if (!TryReadCredentials(out string username, out string password)) return;
-
-        // ===================================================================================
-        // [HTTP] TROU — Création de compte
-        // -----------------------------------------------------------------------------------
-        // Fonction WebService : HttpScriptPlayer.CreateAccount()
-        //   -> POST "CreateAccount" avec un Player { Username, Password }.
-        //
-        // Même problème que Login() : pas de paramètres (liste vide -> plantage) et pas de
-        // retour. Signature idéale : public bool CreateAccount(string username, string password)
-        //
-        // À brancher ensuite :
-        //   bool created = httpPlayer.CreateAccount(username, password);
-        //   if (!created) { SetStatus("Ce pseudo est déjà pris.", true); return; }
-        //   SetStatus("Compte créé, vous pouvez vous connecter.", false);
-        //
-        // ===================================================================================
         
         if (httpPlayer)
         {
@@ -142,9 +98,6 @@ public class MenuScript : MonoBehaviour
     {
         StatsManager.Instance.SetCurrentPlayer(_player);
 
-        // [HTTP] Optionnel : HttpScriptPlayer.GetPlayer(username) pour récupérer l'Id du joueur
-        // si la réponse du LogIn ne le contient pas (GetPlayer a aussi le test "result != null" inversé).
-        
         if (httpVillage != null && httpBuilding != null)
         {
             StatsManager.Instance.LoadGameStats(httpBuilding,httpVillage);
